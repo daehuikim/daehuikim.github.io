@@ -281,7 +281,7 @@ function draw(){
  for(let y=y0;y<y1;y++){if(W<520&&y%2)continue;s+=`<line x1="${x(y)}" x2="${x(y)}" y1="6" y2="${H-24}" stroke="var(--line)"/><text x="${x(y)+3}" y="${H-5}" style="fill:var(--mute)">${y}</text>`}
  const bar=(a,lane,fill,tc)=>a.forEach(b=>{const lb=L(b.label),x0=x(ym(b.start)),w=Math.max(x(ym(b.end))-x0,4);s+=`<rect class="tlbar" x="${x0}" y="${lane}" width="${w}" height="${bh}" rx="6" fill="${fill}"/>`;if(lb.length*7.4+14<w)s+=`<text x="${x0+8}" y="${lane+21}" style="fill:${tc};stroke:none">${esc(lb)}</text>`;else if(W>=700)s+=`<text x="${x0}" y="${lane-6}">${esc(lb)}</text>`});
  bar(C.timeline.education,lanes.edu,'var(--blue2)','var(--ink)');bar(C.timeline.work,lanes.work,'var(--blue)','var(--onblue)');
- const ds=pubs.map(p=>ym(p.date)),dmin=Math.min(...ds);
+ const ds=pubs.map(p=>ym(p.date)).concat(C.patents.filter(p=>p.timeline).map(p=>ym(p.timeline))),dmin=Math.min(...ds)-0.15;
  s+=`<line x1="${x(dmin)}" x2="${x(ym('now'))}" y1="${lanes.pap}" y2="${lanes.pap}" stroke="var(--line)" stroke-width="2"/>`;
  const seen={};pubs.forEach(p=>{seen[p.date]=(seen[p.date]||0)+1;s+=`<circle cx="${x(ym(p.date))}" cy="${lanes.pap-(seen[p.date]-1)*12}" r="${W<520?4:5.5}" fill="${p.first?'var(--ink)':'var(--sky)'}" stroke="var(--ink)" stroke-width="2"><title>${esc(p.venue)}: ${esc(p.title)}</title></circle>`});
  s+=`<text x="${x(dmin)-10}" y="${lanes.pap+4}" text-anchor="end">${lang==='ko'?'논문 '+pubs.length+'편':pubs.length+' papers'}</text>`;
