@@ -1,0 +1,80 @@
+{
+  "papers": [
+    {
+      "title": "Ontology-free general-domain knowledge graph-to-text generation dataset synthesis using large language model",
+      "authors": "D Kim, D Kang, S Ryu, GG Lee",
+      "venue": "Proceedings of the First Workshop on Structured Understanding, Retrieval …, 2026",
+      "year": "2026",
+      "cited_by": 7,
+      "link": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=Jsra7DgAAAAJ&pagesize=100&sortby=pubdate&citation_for_view=Jsra7DgAAAAJ:UebtZRa9Y70C"
+    },
+    {
+      "title": "Why Do Multilingual Reasoning Gaps Emerge in Reasoning Language Models?",
+      "authors": "D Kang, S Hwang, D Kim, H Kim, GG Lee",
+      "venue": "Findings of the Association for Computational Linguistics: ACL 2026, 31684-31716, 2026",
+      "year": "2026",
+      "cited_by": 18,
+      "link": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=Jsra7DgAAAAJ&pagesize=100&sortby=pubdate&citation_for_view=Jsra7DgAAAAJ:Se3iqnhoufwC"
+    },
+    {
+      "title": "Segment-level Tree Search for Long Meeting Document Summarization",
+      "authors": "S Ryu, H Do, J Seo, D Kim, Y Kim, GG Lee, J Ok",
+      "venue": "INTERSPEECH 2026, 2026",
+      "year": "2026",
+      "cited_by": 0,
+      "link": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=Jsra7DgAAAAJ&pagesize=100&sortby=pubdate&citation_for_view=Jsra7DgAAAAJ:roLk4NBRz8UC"
+    },
+    {
+      "title": "Mi: dm K 2.5 Pro",
+      "authors": "KTT innovation Group",
+      "venue": "arXiv preprint arXiv:2603.18788, 2026",
+      "year": "2026",
+      "cited_by": 0,
+      "link": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=Jsra7DgAAAAJ&pagesize=100&sortby=pubdate&citation_for_view=Jsra7DgAAAAJ:LkGwnXOMwfcC"
+    },
+    {
+      "title": "Exploring iterative controllable summarization with large language models",
+      "authors": "S Ryu, H Do, D Kim, H Yu, D Kim, Y Kim, G Lee, J Ok",
+      "venue": "Findings of the Association for Computational Linguistics: EACL 2026, 512-528, 2026",
+      "year": "2026",
+      "cited_by": 8,
+      "link": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=Jsra7DgAAAAJ&pagesize=100&sortby=pubdate&citation_for_view=Jsra7DgAAAAJ:_FxGoFyzp5QC"
+    },
+    {
+      "title": "GuRE: generative query REwriter for legal passage retrieval",
+      "authors": "D Kim, D Kang, J Kim, S Ryu, GG Lee",
+      "venue": "Proceedings of the Natural Legal Language Processing Workshop 2025, 424-438, 2025",
+      "year": "2025",
+      "cited_by": 10,
+      "link": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=Jsra7DgAAAAJ&pagesize=100&sortby=pubdate&citation_for_view=Jsra7DgAAAAJ:WF5omc3nYNoC"
+    },
+    {
+      "title": "KoBLEX: Open legal question answering with multi-hop reasoning",
+      "authors": "J Lee, D Kim, S Hwang, H Kim, GG Lee",
+      "venue": "Proceedings of the 2025 Conference on Empirical Methods in Natural Language …, 2025",
+      "year": "2025",
+      "cited_by": 16,
+      "link": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=Jsra7DgAAAAJ&pagesize=100&sortby=pubdate&citation_for_view=Jsra7DgAAAAJ:eQOLeE2rZwMC"
+    },
+    {
+      "title": "Advancing Legal Passage Retrieval and Multi-hop Question Answering via Generative Query Reformulation",
+      "authors": "김대희",
+      "venue": "포항공과대학교, 2025",
+      "year": "2025",
+      "cited_by": 0,
+      "link": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=Jsra7DgAAAAJ&pagesize=100&sortby=pubdate&citation_for_view=Jsra7DgAAAAJ:ufrVoPGSRksC"
+    },
+    {
+      "title": "LLM 을 활용한 한국어 고소장 생성을 위한 데이터 증강",
+      "authors": "김대희， 이근배",
+      "venue": "한국정보과학회 학술발표논문집, 441-443, 2024",
+      "year": "2024",
+      "cited_by": 0,
+      "link": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=Jsra7DgAAAAJ&pagesize=100&sortby=pubdate&citation_for_view=Jsra7DgAAAAJ:u5HHmVD_uO8C"
+    }
+  ],
+  "totals": {
+    "citations": 59,
+    "h_index": 5
+  }
+}
