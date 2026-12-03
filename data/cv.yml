@@ -42,8 +42,8 @@ profile:
 
 links:
   github: https://github.com/daehuikim
-  scholar_id: ""            # TODO: the part after ?user= in your Google Scholar URL
-  linkedin: ""              # TODO: full LinkedIn URL
+  scholar_id: Jsra7DgAAAAJ
+  linkedin: https://www.linkedin.com/in/daehui-kim/
   acl: https://aclanthology.org/people/daehui-kim
   portfolio_pdf: files/portfolio.pdf   # drop a new PDF at this path to update it
 
