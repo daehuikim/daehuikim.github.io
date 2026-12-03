@@ -47,10 +47,17 @@ def scholar_serpapi(sid, key):
 
 
 def scholar_scrape(sid):
+    """Fallback without SERPAPI_KEY. Google often blocks CI runners, so give up after 2 minutes."""
+    import signal
+    def _timeout(*_):
+        raise TimeoutError("scholarly took too long (Google probably blocked the runner)")
+    signal.signal(signal.SIGALRM, _timeout)
+    signal.alarm(120)
     from scholarly import scholarly
     a = scholarly.fill(scholarly.search_author_id(sid), sections=["basics", "indices", "publications"])
     papers = [{"title": p["bib"].get("title"), "authors": "", "venue": p["bib"].get("citation"),
                "year": p["bib"].get("pub_year"), "cited_by": p.get("num_citations", 0)} for p in a["publications"]]
+    signal.alarm(0)
     return {"papers": papers, "totals": {"citations": a.get("citedby"), "h_index": a.get("hindex")}}
 
 

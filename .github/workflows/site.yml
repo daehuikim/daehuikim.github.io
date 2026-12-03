@@ -27,7 +27,9 @@ jobs:
           python-version: "3.12"
       - run: pip install -r requirements.txt
 
-      - name: Sync Google Scholar, GitHub stars, README About
+      - name: Sync Google Scholar, GitHub stars, README About, images
+        timeout-minutes: 6
+        continue-on-error: true   # a blocked source never stops the deploy
         env:
           SERPAPI_KEY: ${{ secrets.SERPAPI_KEY }}
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
