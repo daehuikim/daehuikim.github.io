@@ -51,6 +51,13 @@ links:
 # Papers that appear on Scholar but not here are added to the site automatically.
 # kind: conference | workshop | other     first: true if you are (co-)first author
 publications:
+  - title: "Mi:dm K 2.5 Pro"
+    authors: KT Tech Innovation Group (incl. Daehui Kim)
+    venue: KT Technical Report (arXiv)
+    kind: other
+    date: 2026-03
+    image: assets/img/midm.png
+    links: { arXiv: "https://arxiv.org/abs/2603.18788" }
   - title: Segment-level Tree Search for Long Meeting Document Summarization
     authors: Sangwon Ryu, Heejin Do, Jun Seo, Daehui Kim, Yunsu Kim, Gary Geunbae Lee, Jungseul Ok
     venue: INTERSPEECH 2026
