@@ -42,7 +42,7 @@ def merge_scholar(pubs, scholar):
         return pubs, None
     for p in pubs:
         for s in scholar.get("papers", []):
-            if same_title(p["title"], s["title"]):
+            if any(same_title(t, s["title"]) for t in (p["title"], p.get("title_ko")) if t):
                 p["cited"] = s.get("cited_by", 0)
                 s["_matched"] = True
                 break
