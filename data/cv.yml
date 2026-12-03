@@ -242,11 +242,13 @@ patents:
     detail: { en: Filed through KT, ko: KT 출원 }
     date: "2026"
     timeline: 2026-03
-  - title: { en: "Patent: fine-tuning and data augmentation of small LLMs for Korean legal complaints", ko: "특허: 한국어 고소장 생성을 위한 소형 LLM 미세조정·데이터 증강 방법" }
+  - logo: assets/logos/kipo.png
+    title: { en: "Patent: fine-tuning and data augmentation of small LLMs for Korean legal complaints", ko: "특허: 한국어 고소장 생성을 위한 소형 LLM 미세조정·데이터 증강 방법" }
     detail: { en: Application 10-2024-0063348, ko: 출원번호 10-2024-0063348 }
     date: 2024.05
     timeline: 2024-05
-  - title: { en: Software registration of the same method, ko: 동일 방법 프로그램 등록 }
+  - logo: assets/logos/kipo.png
+    title: { en: Software registration of the same method, ko: 동일 방법 프로그램 등록 }
     detail: { en: Registration C-2024-015146, ko: 등록번호 C-2024-015146 }
     date: 2024.04
 
