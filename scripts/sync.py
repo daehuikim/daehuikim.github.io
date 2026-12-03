@@ -46,19 +46,32 @@ def scholar_serpapi(sid, key):
     return {"papers": papers, "totals": totals}
 
 
-def scholar_scrape(sid):
-    """Fallback without SERPAPI_KEY. Google often blocks CI runners, so give up after 2 minutes."""
-    import signal
-    def _timeout(*_):
+def _scrape(sid, q):
+    try:
+        from scholarly import scholarly
+        a = scholarly.fill(scholarly.search_author_id(sid), sections=["basics", "indices", "publications"])
+        papers = [{"title": p["bib"].get("title"), "authors": "", "venue": p["bib"].get("citation"),
+                   "year": p["bib"].get("pub_year"), "cited_by": p.get("num_citations", 0)} for p in a["publications"]]
+        q.put({"papers": papers, "totals": {"citations": a.get("citedby"), "h_index": a.get("hindex")}})
+    except Exception as e:
+        q.put(e)
+
+
+def scholar_scrape(sid, limit=120):
+    """Fallback without SERPAPI_KEY. Google often blocks CI runners, so it runs in a
+    separate process that is killed after `limit` seconds."""
+    import multiprocessing as mp
+    q = mp.Queue()
+    proc = mp.Process(target=_scrape, args=(sid, q), daemon=True)
+    proc.start()
+    proc.join(limit)
+    if proc.is_alive():
+        proc.kill()
         raise TimeoutError("scholarly took too long (Google probably blocked the runner)")
-    signal.signal(signal.SIGALRM, _timeout)
-    signal.alarm(120)
-    from scholarly import scholarly
-    a = scholarly.fill(scholarly.search_author_id(sid), sections=["basics", "indices", "publications"])
-    papers = [{"title": p["bib"].get("title"), "authors": "", "venue": p["bib"].get("citation"),
-               "year": p["bib"].get("pub_year"), "cited_by": p.get("num_citations", 0)} for p in a["publications"]]
-    signal.alarm(0)
-    return {"papers": papers, "totals": {"citations": a.get("citedby"), "h_index": a.get("hindex")}}
+    r = q.get(timeout=5)
+    if isinstance(r, Exception):
+        raise r
+    return r
 
 
 def sync_scholar():
@@ -83,6 +96,9 @@ def sync_github():
             continue
         try:
             j = requests.get(f"https://api.github.com/repos/{r['repo']}", headers=GH, timeout=30).json()
+            if "stargazers_count" not in j:
+                print(f"github: {r['repo']} not found ({j.get('message')})", file=sys.stderr)
+                continue
             stars[r["repo"]] = j["stargazers_count"]
         except Exception as e:
             print(f"github: {r['repo']} failed ({e})", file=sys.stderr)
@@ -164,8 +180,10 @@ def sync_assets():
 
 
 if __name__ == "__main__":
-    sync_assets()
-    sync_scholar()
-    sync_github()
-    sync_about()
+    # fast, reliable sources first; Scholar last because it is the one that gets blocked
+    for step in (sync_assets, sync_github, sync_about, sync_scholar):
+        try:
+            step()
+        except Exception as e:
+            print(f"{step.__name__}: failed ({e})", file=sys.stderr)
     save("synced.json", {"at": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%d")})
