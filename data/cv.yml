@@ -245,9 +245,9 @@ patents:
     detail: { en: Application 10-2024-0063348, ko: 출원번호 10-2024-0063348 }
     date: 2024.05
     timeline: 2024-05
-  - logo: assets/logos/kipo.png
+  - logo: assets/logos/kcc.png
     title: { en: Software registration of the same method, ko: 동일 방법 프로그램 등록 }
-    detail: { en: Registration C-2024-015146, ko: 등록번호 C-2024-015146 }
+    detail: { en: "Korea Copyright Commission, C-2024-015146", ko: "한국저작권위원회 등록번호 C-2024-015146" }
     date: 2024.04
 
 honors:
