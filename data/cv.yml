@@ -72,7 +72,7 @@ publications:
     first: true
     date: 2026-07
     image: assets/img/wiki.jpg
-    links: { Paper: "https://aclanthology.org/2026.surgellm-1.3/", arXiv: "https://arxiv.org/abs/2409.07088" }
+    links: { Paper: "https://aclanthology.org/2026.surgellm-1.3/", arXiv: "https://arxiv.org/abs/2409.07088", Code: "https://github.com/daehuikim/WikiOFGraph" }
   - title: "Why Response Aesthetics Matters?: Quantifying the Aesthetic Dimension of LLM Responses"
     authors: Daehui Kim, Heecheol Park, Junseok Koh, Heejeong Ahn, Eunyoung Lee, Jaehyoung Park
     venue: Manuscript
@@ -103,7 +103,7 @@ publications:
     date: 2025-11
     image: assets/img/gure.jpg
     note: { en: "Same name as my dog, Gure", ko: "우리 강아지 구리와 같은 이름" }
-    links: { Paper: "https://aclanthology.org/2025.nllp-1.31/", arXiv: "https://arxiv.org/abs/2505.12950" }
+    links: { Paper: "https://aclanthology.org/2025.nllp-1.31/", arXiv: "https://arxiv.org/abs/2505.12950", Code: "https://github.com/daehuikim/GuRE" }
   - title: Advancing Legal Passage Retrieval and Multi-hop Question Answering via Generative Query Reformulation
     authors: Daehui Kim
     venue: M.S. thesis, POSTECH
@@ -228,12 +228,10 @@ repos:
     repo: daehuikim/KoBLEX
     text: { en: Legal multi-hop QA benchmark, provision-guided retriever and legal fidelity metric. +37.91 F1 over standard retrieval with GPT-4o., ko: 법률 멀티홉 QA 벤치마크, 조문 유도 검색기, 법적 충실도 평가 지표. GPT-4o 기준 F1 +37.91. }
   - name: GuRE
-    repo: ""                # TODO: e.g. daehuikim/GuRE
-    stars: 25
+    repo: daehuikim/GuRE
     text: { en: Retriever-agnostic generative query rewriter for legal passage retrieval., ko: 검색기에 독립적인 법률 문단 검색용 생성형 질의 재작성기. }
   - name: WikiOFGraph
-    repo: ""                # TODO: e.g. daehuikim/WikiOFGraph
-    stars: 15
+    repo: daehuikim/WikiOFGraph
     text: { en: 5.85M graph–text pairs synthesized with Llama 3 70B, with the full pipeline., ko: Llama 3 70B로 합성한 그래프-텍스트 585만 쌍과 생성 파이프라인. }
 
 patents:
