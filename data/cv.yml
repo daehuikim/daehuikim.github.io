@@ -1,0 +1,317 @@
+# ─────────────────────────────────────────────────────────────
+#  This one file drives the homepage AND both CV PDFs (EN / KO).
+#  Edit it on github.com (pencil icon), commit, and the site plus
+#  cv-en.pdf / cv-ko.pdf rebuild automatically in about 2 minutes.
+#
+#  Text fields can be a plain string (same in both languages) or
+#    { en: "...", ko: "..." }
+#  Set  cv: false  on any item to show it on the site but not in the CV.
+# ─────────────────────────────────────────────────────────────
+
+profile:
+  name: { en: Daehui Kim, ko: 김대희 }
+  role: { en: Principal Research Engineer, ko: 선임연구원 }
+  org: { en: "KT, Agentic AI Lab", ko: "KT Agentic AI Lab" }
+  location: { en: "Seoul, Republic of Korea", ko: 대한민국 서울 }
+  email: ""                 # optional: shown on the CV only if filled in
+  photo: assets/img/me.jpg
+  pet:
+    photo: assets/img/gure_dog45.jpg
+    caption:
+      en: Gure, my Pomeranian. Yes, like the paper.
+      ko: 포메라니안 구리. 논문 GuRE와 같은 이름이에요.
+  lede:
+    en: Principal Research Engineer at KT’s Agentic AI Lab in Seoul. I build LLM agents for legal and public-sector customers, and publish on retrieval, multi-hop reasoning and evaluation. M.S. in AI from POSTECH.
+    ko: KT Agentic AI Lab 선임연구원입니다. 법률·공공 분야 고객을 위한 LLM 에이전트를 만들고, 검색·멀티홉 추론·평가를 연구합니다. POSTECH 인공지능대학원 석사.
+  # About is replaced by the block between <!-- about:start --> and <!-- about:end -->
+  # in github.com/daehuikim/daehuikim/README.md when those markers exist.
+  about:
+    en:
+      - I work on AI projects for enterprise and public-sector customers at KT, from proposal to delivery. On the Supreme Court trial-support project I gathered legal experts’ needs and designed a harness that checks every answer against statutes and precedents.
+      - "My research asks the same question in a measurable form: how do we retrieve the right provisions, reason over several of them, and judge whether an answer stays faithful to the law?"
+    ko:
+      - KT에서 기업·공공 고객의 AI 프로젝트를 제안부터 구축까지 맡고 있습니다. 대법원 재판지원 AI 사업에서는 법률 전문가의 VoC를 듣고, 모든 답변을 법령과 판례에 대조해 검증하는 하네스를 설계했습니다.
+      - 연구에서도 같은 질문을 측정 가능한 형태로 다룹니다. 올바른 조문을 찾고, 여러 조문을 거쳐 추론하고, 답변이 법에 충실한지 어떻게 판단할 것인가.
+  interests:
+    en: ["LLM agents: tool calling, MCP, Skills", RAG and retrieval, Agentic evaluation, Legal AI]
+    ko: ["LLM 에이전트: Tool calling, MCP, Skills", RAG와 검색, 에이전트 평가, 법률 AI]
+  skills:
+    en: Python, TypeScript, React, C++, C, PyTorch, Transformers, vLLM, Docker, CI/CD
+    ko: Python, TypeScript, React, C++, C, PyTorch, Transformers, vLLM, Docker, CI/CD
+  languages: { en: "Korean (native), English (fluent)", ko: "한국어(모국어), 영어(유창, 카투사 복무)" }
+
+links:
+  github: https://github.com/daehuikim
+  scholar_id: ""            # TODO: the part after ?user= in your Google Scholar URL
+  linkedin: ""              # TODO: full LinkedIn URL
+  acl: https://aclanthology.org/people/daehui-kim
+  portfolio_pdf: files/portfolio.pdf   # drop a new PDF at this path to update it
+
+# Papers. Citation counts come from Google Scholar automatically.
+# Papers that appear on Scholar but not here are added to the site automatically.
+# kind: conference | workshop | other     first: true if you are (co-)first author
+publications:
+  - title: Segment-level Tree Search for Long Meeting Document Summarization
+    authors: Sangwon Ryu, Heejin Do, Jun Seo, Daehui Kim, Yunsu Kim, Gary Geunbae Lee, Jungseul Ok
+    venue: INTERSPEECH 2026
+    kind: conference
+    date: 2026-09
+    image: assets/img/meeting.jpg
+    links: { arXiv: "https://arxiv.org/abs/2606.08445" }
+  - title: Why Do Multilingual Reasoning Gaps Emerge in Reasoning Language Models?
+    authors: Deokhyung Kang, Seonjeong Hwang, Daehui Kim, Hyounghun Kim, Gary Geunbae Lee
+    venue: ACL 2026 Findings
+    kind: conference
+    date: 2026-07
+    image: assets/img/multi.jpg
+    links: { Paper: "https://aclanthology.org/2026.findings-acl.1586/", arXiv: "https://arxiv.org/abs/2510.27269" }
+  - title: Ontology-Free General-Domain Knowledge Graph-to-Text Generation Dataset Synthesis using Large Language Model
+    authors: Daehui Kim, Deokhyung Kang, Sangwon Ryu, Gary Geunbae Lee
+    venue: SURGeLLM @ ACL 2026
+    kind: workshop
+    first: true
+    date: 2026-07
+    image: assets/img/wiki.jpg
+    links: { Paper: "https://aclanthology.org/2026.surgellm-1.3/", arXiv: "https://arxiv.org/abs/2409.07088" }
+  - title: "Why Response Aesthetics Matters?: Quantifying the Aesthetic Dimension of LLM Responses"
+    authors: Daehui Kim, Heecheol Park, Junseok Koh, Heejeong Ahn, Eunyoung Lee, Jaehyoung Park
+    venue: Manuscript
+    kind: other
+    first: true
+    date: 2026-05
+    image: assets/img/lrec_sq.jpg
+  - title: Exploring Iterative Controllable Summarization with Large Language Models
+    authors: Sangwon Ryu, Heejin Do, Daehui Kim, Hwanjo Yu, Dongwoo Kim, Yunsu Kim, Gary Geunbae Lee, Jungseul Ok
+    venue: EACL 2026 Findings
+    kind: conference
+    date: 2026-03
+    image: assets/img/iter.jpg
+    links: { Paper: "https://aclanthology.org/2026.findings-eacl.26/", arXiv: "https://arxiv.org/abs/2411.12460" }
+  - title: "KoBLEX: Open Legal Question Answering with Multi-hop Reasoning"
+    authors: Jihyung Lee*, Daehui Kim*, Seonjeong Hwang, Hyounghun Kim, Gary Geunbae Lee
+    venue: EMNLP 2025 Main
+    kind: conference
+    first: true
+    date: 2025-11
+    image: assets/img/koblex.jpg
+    links: { Paper: "https://aclanthology.org/2025.emnlp-main.200/", arXiv: "https://arxiv.org/abs/2509.01324", Code: "https://github.com/daehuikim/KoBLEX" }
+  - title: "GuRE: Generative Query REwriter for Legal Passage Retrieval"
+    authors: Daehui Kim, Deokhyung Kang, Jonghwi Kim, Sangwon Ryu, Gary Geunbae Lee
+    venue: NLLP @ EMNLP 2025
+    kind: workshop
+    first: true
+    date: 2025-11
+    image: assets/img/gure.jpg
+    note: { en: "Same name as my dog, Gure", ko: "우리 강아지 구리와 같은 이름" }
+    links: { Paper: "https://aclanthology.org/2025.nllp-1.31/", arXiv: "https://arxiv.org/abs/2505.12950" }
+  - title: Advancing Legal Passage Retrieval and Multi-hop Question Answering via Generative Query Reformulation
+    authors: Daehui Kim
+    venue: M.S. thesis, POSTECH
+    kind: other
+    first: true
+    date: 2025-05
+    image: assets/img/thesis.jpg
+    links: { Thesis: "https://postech.dcollection.net/srch/srchDetail/200000896467" }
+  - title: Data Augmentation for Korean Legal Complaint Generation using LLM
+    title_ko: LLM을 활용한 한국어 고소장 생성을 위한 데이터 증강
+    authors: Daehui Kim, Gary Geunbae Lee
+    venue: KCC 2024
+    kind: other
+    first: true
+    date: 2024-06
+    image: assets/img/kcc.jpg
+    links: { DBpia: "https://www.dbpia.co.kr/journal/articleDetail?nodeId=NODE11861872" }
+
+experience:
+  - org: KT
+    logo: assets/logos/kt.png
+    title: { en: "Principal Research Engineer, Agentic AI Lab (formerly AI Future Lab)", ko: "선임연구원, Agentic AI Lab (前 AI Future Lab)" }
+    start: 2025-07
+    end: now
+    bullets:
+      en:
+        - Selected as a 2026 first-half R&D Core Talent at KT.
+        - Contributed across the full lifecycle of B2B and B2G AX engagements, from proposal and contract award through delivery.
+        - Gathered legal experts’ VoC and designed the agent harness for the Supreme Court trial-support AI project; filed a patent application for an IRAC-based legal reasoning mechanism.
+        - Designed and developed an AI agent for the Board of Audit and Inspection of Korea as the sole developer.
+        - Drove agentic evaluation automation and production-oriented AI agent R&D for multiple AX initiatives.
+        - Led integration development of KT’s ontology construction and utilization platform, consolidating multi-team codebases into a unified repository.
+        - Participated in developing Skill and MCP servers for the Korean government’s “AI for All” program.
+        - Contributed to the evaluation of KT’s LLM, Mi:dm, for B2B applications.
+      ko:
+        - 2026년 상반기 KT R&D 핵심인재 선정.
+        - B2B·B2G AX 사업의 제안·수주부터 구축까지 전 과정 참여.
+        - 대법원 재판지원 AI 사업에서 법률 전문가 VoC 수렴 및 에이전트 하네스 설계, IRAC 기반 법률 추론 메커니즘 특허 출원.
+        - 감사원 AI 에이전트 단독 설계·개발.
+        - 여러 AX 과제의 에이전트 평가 자동화와 실서비스 지향 에이전트 R&D 주도.
+        - KT 온톨로지 구축·활용 플랫폼 통합 개발 리드, 여러 팀 코드베이스를 단일 저장소로 통합.
+        - 과기정통부 ‘모두의 AI’ 사업 Skill·MCP 서버 개발 참여.
+        - KT LLM 믿:음의 B2B 적용성 평가 참여.
+  - org: Com2us Holdings
+    logo: assets/logos/com2us.png
+    title: { en: Blockchain Developer Intern, ko: 블록체인 개발 인턴 }
+    start: 2022-07
+    end: 2022-08
+    bullets: { en: [Investigated Web3 and P2E ecosystems; implemented applications on the C2X ecosystem.], ko: [Web3·P2E 생태계 조사 및 C2X 생태계 애플리케이션 구현.] }
+  - org: { en: "KATUSA, U.S. Army", ko: 카투사 (KATUSA) }
+    logo: assets/logos/katusa.png
+    title: { en: Military service, ko: 군 복무 }
+    start: 2020-04
+    end: 2021-10
+    bullets: { en: [Served at the headquarters of a rotation unit in Area 1.], ko: [Area 1 순환배치부대 본부 근무.] }
+  - org: Exem
+    logo: assets/logos/exem.png
+    title: { en: Software Engineer Intern, AI team, ko: AI팀 소프트웨어 엔지니어 인턴 }
+    start: 2019-06
+    end: 2019-08
+    bullets: { en: [Implemented an abnormal SQL traffic detection module for an MLOps system.], ko: [MLOps 시스템용 이상 SQL 트래픽 탐지 모듈 구현.] }
+  - org: Fitogether
+    logo: assets/logos/fitogether.png
+    title: { en: Software Engineer Intern, ko: 소프트웨어 엔지니어 인턴 }
+    start: 2018-06
+    end: 2018-08
+    bullets: { en: [Implemented position data preprocessing and abnormal movement detection modules.], ko: [위치 데이터 전처리 및 이상 움직임 탐지 모듈 구현.] }
+
+education:
+  - school: { en: POSTECH, ko: 포항공과대학교 (POSTECH) }
+    logo: assets/logos/postech.png
+    degree: { en: "M.S., Graduate School of Artificial Intelligence", ko: 인공지능대학원 석사 }
+    start: 2023-09
+    end: 2025-08
+    detail: { en: "Advisor: Gary Geunbae Lee. Thesis on legal passage retrieval and multi-hop QA.", ko: "지도교수 이근배. 법률 문단 검색과 멀티홉 QA 연구." }
+  - school: { en: POSTECH, ko: 포항공과대학교 (POSTECH) }
+    logo: assets/logos/postech.png
+    degree: { en: "B.S., Computer Science and Engineering", ko: 컴퓨터공학과 학사 }
+    start: 2017-02
+    end: 2023-08
+    detail: { en: Jigok Scholarship (full undergraduate scholarship)., ko: 지곡 장학금 (학부 전액 장학). }
+
+projects:
+  - title: { en: Supreme Court trial-support AI, ko: 대법원 재판지원 AI }
+    role: { en: VoC and agent design, ko: VoC 수렴 및 설계 }
+    text:
+      en: Gathered the voice of legal experts and designed an agent harness that checks answers against statutes and precedents. The design became a patent application and was reused in two later projects.
+      ko: 법률 전문가의 VoC를 수렴해 답변을 법령·판례에 대조하는 에이전트 하네스를 설계했습니다. 이 설계로 특허를 출원했고 이후 두 프로젝트에 재사용되었습니다.
+    tags: [Legal agents, Harness, On-prem]
+    image: assets/img/n_mwc.jpg
+    credit: { name: 청년일보, url: "https://www.youthdaily.co.kr/mobile/article.html?no=214418" }
+  - title: { en: AI agent for the Board of Audit and Inspection, ko: 감사원 AI 에이전트 }
+    role: { en: Sole developer, ko: 단독 개발 }
+    text: { en: Designed and built the agent end to end and field-tested it with auditors. Details are under NDA., ko: 에이전트를 처음부터 끝까지 혼자 설계·개발하고 현장 검증까지 마쳤습니다. 세부 내용은 NDA로 비공개입니다. }
+    tags: [Public sector, Agent, Limited GPU]
+    mark: { en: Board of Audit and Inspection, ko: 감사원 }
+  - title: { en: “AI for All” government program, ko: ‘모두의 AI’ 국가 사업 }
+    role: { en: Contributor, ko: 참여 }
+    text: { en: Built and deployed Skill and MCP servers for a nationwide public AI service., ko: 전 국민 대상 AI 서비스의 Skill·MCP 서버를 개발하고 배포했습니다. }
+    tags: [MCP, Skills, B2C]
+    image: assets/img/n_ai4all.jpg
+    credit: { name: 데일리안, url: "https://www.dailian.co.kr/news/view/1693279/" }
+  - title: { en: Ontology platform integration, ko: 온톨로지 플랫폼 통합 }
+    role: { en: Integration lead, ko: 통합 개발 리드 }
+    text: { en: Merged several teams’ codebases into one repository with a shared gateway, auth and deploy pipeline for the next release., ko: 여러 팀의 코드를 하나의 저장소로 통합하고 게이트웨이·인증·배포를 공통화해 다음 릴리스를 이끌었습니다. }
+    tags: [Platform, CI/CD]
+    mark: { en: Ontology platform, ko: 온톨로지 플랫폼 }
+  - title: { en: Agentic evaluation automation, ko: 에이전트 평가 자동화 }
+    role: { en: Driver, ko: 주도 }
+    text: { en: Automated evaluation of agents across several AX projects with LLM-as-a-judge and regression tests., ko: 여러 AX 프로젝트의 에이전트 평가를 LLM-as-a-judge와 회귀 테스트로 자동화했습니다. }
+    tags: [DeepEval, Regression]
+    mark: { en: Agentic evaluation, ko: 에이전트 평가 }
+  - title: { en: Mi:dm LLM evaluation, ko: 믿:음 LLM 평가 }
+    role: { en: Contributor, ko: 참여 }
+    text: { en: Evaluated KT’s own LLM for B2B readiness; contributor to the Mi:dm K 2.5 Pro technical report., ko: KT 자체 LLM의 B2B 적용성을 평가했고, Mi:dm K 2.5 Pro 기술 보고서에 참여했습니다. }
+    tags: [LLM evaluation]
+    mark: { en: Mi:dm, ko: 믿:음 }
+
+# Open-source repos. Stars are fetched from GitHub automatically.
+repos:
+  - name: KoBLEX · ParSeR · LF-Eval
+    repo: daehuikim/KoBLEX
+    text: { en: Legal multi-hop QA benchmark, provision-guided retriever and legal fidelity metric. +37.91 F1 over standard retrieval with GPT-4o., ko: 법률 멀티홉 QA 벤치마크, 조문 유도 검색기, 법적 충실도 평가 지표. GPT-4o 기준 F1 +37.91. }
+  - name: GuRE
+    repo: ""                # TODO: e.g. daehuikim/GuRE
+    stars: 25
+    text: { en: Retriever-agnostic generative query rewriter for legal passage retrieval., ko: 검색기에 독립적인 법률 문단 검색용 생성형 질의 재작성기. }
+  - name: WikiOFGraph
+    repo: ""                # TODO: e.g. daehuikim/WikiOFGraph
+    stars: 15
+    text: { en: 5.85M graph–text pairs synthesized with Llama 3 70B, with the full pipeline., ko: Llama 3 70B로 합성한 그래프-텍스트 585만 쌍과 생성 파이프라인. }
+
+patents:
+  - logo: assets/logos/kt.png
+    title: { en: "Patent application: IRAC-based reasoning mechanism for legal AI", ko: "특허 출원: IRAC 기반 법률 AI 추론 메커니즘" }
+    detail: { en: Filed through KT, ko: KT 출원 }
+    date: "2026"
+    timeline: 2026-03
+  - title: { en: "Patent: fine-tuning and data augmentation of small LLMs for Korean legal complaints", ko: "특허: 한국어 고소장 생성을 위한 소형 LLM 미세조정·데이터 증강 방법" }
+    detail: { en: Application 10-2024-0063348, ko: 출원번호 10-2024-0063348 }
+    date: 2024.05
+    timeline: 2024-05
+  - title: { en: Software registration of the same method, ko: 동일 방법 프로그램 등록 }
+    detail: { en: Registration C-2024-015146, ko: 등록번호 C-2024-015146 }
+    date: 2024.04
+
+honors:
+  - title: { en: "Finalist, SK hynix AI Hackathon 2026", ko: SK하이닉스 AI 해커톤 2026 본선 진출 }
+    detail: { en: With OpenAI and KRAFTON as AI partners, ko: OpenAI·KRAFTON 파트너 }
+    logo: assets/logos/skhynix.png
+    date: 2026.11
+  - title: { en: "CTO Commendation, KT", ko: KT CTO 표창 }
+    detail: { en: Public-sector and legal B2B AI agents, ko: 공공·법률 B2B AI 에이전트 }
+    logo: assets/logos/kt.png
+    date: 2026 H1
+  - title: { en: "R&D Core Talent, KT", ko: KT R&D 핵심인재 }
+    date: 2026 H1
+    logo: assets/logos/kt.png
+  - title: { en: TextGraphs-17 shared task, ko: TextGraphs-17 공유 과제 }
+    detail: { en: Award-winning KGQA result with an LLM pipeline, ko: LLM 파이프라인으로 수상권 성적 }
+    logo: assets/logos/acl.png
+    date: "2024"
+  - title: { en: Jigok Scholarship, ko: 지곡 장학금 }
+    detail: { en: Full undergraduate scholarship, POSTECH, ko: POSTECH 학부 전액 장학 }
+    logo: assets/logos/postech.png
+    date: 2017–2023
+
+service:
+  - title: { en: "Reviewer, ACL Rolling Review", ko: ACL Rolling Review 심사위원 }
+    logo: assets/logos/arr.png
+    date: 2025–
+  - title: { en: "Reviewer, EACL 2026 Industry Track", ko: EACL 2026 Industry Track 심사위원 }
+    logo: assets/logos/eacl.png
+    date: "2026"
+  - title: { en: "Reviewer, ICML 2026 AI4Law Workshop", ko: ICML 2026 AI4Law 워크숍 심사위원 }
+    logo: assets/logos/icml.png
+    date: "2026"
+  - title: { en: "Teaching assistant, CSED523 Statistical NLP", ko: "조교, CSED523 통계적 자연어처리" }
+    detail: { en: Also POSCO Youth AI & Big Data (NLP), ko: POSCO 청년 AI·빅데이터 아카데미 (NLP) }
+    logo: assets/logos/postech.png
+    date: 2024 Fall
+  - title: { en: Einstein Class education mentoring, ko: 아인슈타인 클래스 교육 멘토링 }
+    detail: { en: Two-month volunteering for children in Yeonggwang, ko: 영광 지역 아동 대상 2개월 교육 봉사 }
+    date: "2019"
+    site: false
+
+news:
+  - date: { en: Nov 2026, ko: 2026.11 }
+    text: { en: Finalist at the SK hynix AI Hackathon 2026, after two preliminary rounds., ko: SK하이닉스 AI 해커톤 2026 본선 진출 (예선 2라운드 통과). }
+  - date: { en: Sep 2026, ko: 2026.09 }
+    text: { en: Meeting summarization paper presented at INTERSPEECH 2026., ko: 회의록 요약 논문 INTERSPEECH 2026 발표. }
+  - date: { en: Jul 2026, ko: 2026.07 }
+    text: { en: "Two papers at ACL 2026: Findings and the SURGeLLM workshop.", ko: "ACL 2026 논문 2편 (Findings, SURGeLLM 워크숍)." }
+  - date: { en: 1H 2026, ko: 2026 상반기 }
+    text: { en: KT CTO Commendation for public-sector and legal AI agents; selected as a KT R&D Core Talent., ko: 공공·법률 AI 에이전트 성과로 KT CTO 표창, R&D 핵심인재 선정. }
+  - date: { en: Mar 2026, ko: 2026.03 }
+    text: { en: Supreme Court legal AI work shown at MWC 2026., ko: 대법원 법률 AI 성과 MWC 2026에서 공개. }
+  - date: { en: Nov 2025, ko: 2025.11 }
+    text: { en: KoBLEX presented at the EMNLP 2025 main conference., ko: KoBLEX, EMNLP 2025 본학회 발표. }
+
+# Bars on the homepage timeline (dates are YYYY-MM, "now" for ongoing).
+timeline:
+  education:
+    - { start: 2017-02, end: 2023-08, label: { en: "B.S. CSE, POSTECH", ko: POSTECH 컴퓨터공학 학사 } }
+    - { start: 2023-09, end: 2025-08, label: { en: "M.S. AI, POSTECH", ko: POSTECH 인공지능 석사 } }
+  work:
+    - { start: 2018-06, end: 2018-08, label: Fitogether }
+    - { start: 2019-06, end: 2019-08, label: Exem }
+    - { start: 2020-04, end: 2021-10, label: KATUSA }
+    - { start: 2022-07, end: 2022-08, label: Com2us }
+    - { start: 2025-07, end: now, label: KT }

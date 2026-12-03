@@ -1,0 +1,298 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Daehui Kim</title>
+<meta name="description" content="Daehui Kim (김대희): research engineer building LLM agents for legal and public-sector AI at KT.">
+<meta property="og:title" content="Daehui Kim">
+<meta property="og:image" content="assets/img/me.jpg">
+<link rel="icon" href="assets/img/gure_dog45.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700;800&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=Noto+Sans+KR:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE work, bright and open: a researcher-engineer's record for recruiters, reviewers, collaborators
+   IDEA a cited brief: every section shows the source it syncs from, like an answer checked against statutes
+   PICTURE true-scale career timeline 2017 to now, plus real paper figures and press photos
+   COLOUR light: white + sky band #eef3ff, ink #1b1e2e, cobalt #2f54eb leads, amber marks synced; dark: soft navy, not black
+   TYPE Schibsted Grotesk / Noto Sans KR for structure, Source Serif 4 for paper titles
+   LAYOUT laptop: photo | name+intro | figures, timeline full width; phone: photo+name, figures, timeline */
+:root{--bg:#ffffff;--sky:#eef3ff;--ink:#1b1e2e;--mute:#5d6377;--line:#e1e5f0;--blue:#2f54eb;--blue2:#c7d3ff;--panel:#f5f7fd;--amber:#f0a500;--onblue:#ffffff;color-scheme:light}
+:root[data-theme=dark]{--bg:#161a2e;--sky:#1d2340;--ink:#eef1ff;--mute:#a7aecb;--line:#2c3354;--blue:#8aa2ff;--blue2:#3a4a99;--panel:#1f2542;--amber:#ffc23d;--onblue:#10142a;color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Schibsted Grotesk","Noto Sans KR",system-ui,sans-serif;overflow-x:clip;transition:background .25s,color .25s}
+:lang(ko) body,html[lang=ko] body{font-family:"Noto Sans KR","Schibsted Grotesk",system-ui,sans-serif;word-break:keep-all}
+a{color:inherit;text-decoration-color:var(--blue);text-underline-offset:3px}
+a:hover{color:var(--blue)}
+a:focus-visible,button:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding-block:clamp(32px,4.5vw,64px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+nav.band{padding-block:10px}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:6}
+nav .wrap{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+nav b{font-weight:800;margin-right:auto}
+nav a{text-decoration:none;color:var(--mute);font-size:15px}
+nav a:hover{color:var(--ink)}
+.tg{display:inline-flex;border:1px solid var(--line);border-radius:999px;padding:2px}
+.tg button{font:inherit;font-size:14px;border:0;background:none;color:var(--mute);border-radius:999px;padding:5px 11px;cursor:pointer;min-height:34px}
+.tg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.draft{background:var(--amber);color:#1a1300;font-size:14px;text-align:center;padding:6px 16px}
+header.band{background:var(--sky)}
+.hero{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.pics{display:grid;grid-template-columns:210px 168px;gap:14px;align-items:end}
+.pics figure{margin:0}
+.pics img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:18px;display:block}
+.pics figcaption{font-size:13px;color:var(--mute);margin-top:6px;line-height:1.35}
+.hero .figs{grid-column:1/-1;grid-template-columns:repeat(4,minmax(0,1fr))}
+.photo{aspect-ratio:4/5;border-radius:20px;border:2px dashed color-mix(in srgb,var(--blue) 45%,transparent);background:var(--bg);display:grid;place-items:center;text-align:center;color:var(--mute);font-size:14px;padding:12px}
+.photo svg{width:56px;height:56px;display:block;margin:0 auto 8px;stroke:var(--blue);fill:none;stroke-width:1.5}
+h1{font-size:clamp(42px,5.6vw,68px);line-height:1.04;letter-spacing:-.03em;margin:0 0 4px;font-weight:800}
+.alt{font-size:clamp(18px,1.8vw,22px);color:var(--mute);margin:0 0 14px;font-weight:500}
+.lede{font-size:clamp(17px,1.5vw,19px);line-height:1.6;max-width:38em;margin:0 0 20px}
+.links{display:flex;flex-wrap:wrap;gap:8px}
+.links a{background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:7px 15px;text-decoration:none;font-weight:500;font-size:15px}
+.links a:hover{border-color:var(--blue)}
+.links a.todo{border-style:dashed;color:var(--mute)}
+.figs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.figs div{background:var(--bg);border-radius:14px;padding:16px 16px 14px}
+.figs strong{display:block;font-size:clamp(32px,3.6vw,44px);line-height:1;letter-spacing:-.02em;color:var(--blue);font-variant-numeric:tabular-nums}
+.figs span{color:var(--mute);font-size:14px}
+.tlhead{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:baseline;margin-top:clamp(32px,4vw,52px)}
+.key{display:flex;gap:16px;flex-wrap:wrap;font-size:14px;color:var(--mute)}
+.key i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.fig{position:relative;height:240px;margin-top:6px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+svg text{font:13px "Schibsted Grotesk","Noto Sans KR",sans-serif;fill:var(--ink);paint-order:stroke;stroke:var(--sky);stroke-width:4px}
+h2{font-size:clamp(26px,2.8vw,34px);line-height:1.15;letter-spacing:-.02em;margin:0;font-weight:700}
+.sec{border-top:1px solid var(--line)}
+.sh{display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap;margin-bottom:22px}
+.src{font-size:14px;color:var(--mute);display:inline-flex;align-items:center;gap:8px}
+.src::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--amber);box-shadow:0 0 0 3px color-mix(in srgb,var(--amber) 30%,transparent)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px)}
+.about p{margin:0 0 14px}
+.interests{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.interests span{background:var(--sky);color:var(--ink);border-radius:8px;padding:7px 13px;font-weight:500;font-size:15px}
+.news{list-style:none;margin:0;padding:0}
+.news li{display:grid;grid-template-columns:5.8em minmax(0,1fr);gap:14px;padding:10px 0;border-bottom:1px solid var(--line)}
+.news time{color:var(--blue);font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+.filters button{font:inherit;font-size:15px;border:1px solid var(--line);background:none;color:var(--ink);border-radius:999px;padding:6px 14px;cursor:pointer;min-height:40px}
+.filters button[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:var(--onblue)}
+.pubs{list-style:none;margin:0;padding:0}
+.pub{display:grid;grid-template-columns:220px minmax(0,1fr) auto;gap:24px;padding:20px 0;border-bottom:1px solid var(--line);align-items:start}
+.thumb{aspect-ratio:16/10;border-radius:10px;background:#fff center/contain no-repeat;border:1px solid var(--line)}
+.thumb.none{background:var(--panel);display:grid;place-items:center;color:var(--mute);font-size:13px}
+.venue{display:inline-block;font-weight:700;font-size:13px;color:var(--blue);background:var(--sky);border-radius:6px;padding:2px 8px;margin-bottom:8px}
+.venue.me{background:var(--blue);color:var(--onblue)}
+.pt{font-family:"Source Serif 4",Georgia,serif;font-size:19px;line-height:1.35;font-weight:600;margin:0 0 4px}
+.au{color:var(--mute);font-size:15px;margin:0}
+.au b{color:var(--ink);font-weight:700}
+.cite{font-size:14px;color:var(--mute);white-space:nowrap;text-align:right;font-variant-numeric:tabular-nums;display:grid;gap:2px}
+.proj{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.pj{background:var(--panel);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
+.pj .img{aspect-ratio:16/9;background:var(--sky) center/cover no-repeat;position:relative}
+.pj .img.mark{display:grid;place-items:center;font-weight:800;font-size:clamp(22px,2.4vw,30px);letter-spacing:-.02em;color:var(--blue);padding:16px;text-align:center;line-height:1.15}
+.pj .credit{position:absolute;right:8px;bottom:8px;background:rgba(0,0,0,.6);color:#fff;font-size:12px;border-radius:6px;padding:2px 7px;text-decoration:none}
+.pj .body{padding:16px 18px 20px}
+.pj h3{font-size:19px;line-height:1.3;margin:0 0 2px}
+.role{color:var(--blue);font-weight:500;font-size:14px;margin:0 0 8px}
+.pj p{margin:0;font-size:15px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.tags span{font-size:13px;color:var(--mute);border:1px solid var(--line);border-radius:6px;padding:1px 8px}
+.oss{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.repo{border:1px solid var(--line);border-radius:14px;padding:18px 20px;text-decoration:none;display:block}
+.repo:hover{border-color:var(--blue)}
+.repo h3{margin:0 0 6px;font-size:18px;display:flex;justify-content:space-between;gap:12px}
+.repo h3 span{color:var(--mute);font-weight:500;font-size:14px;white-space:nowrap}
+.repo p{margin:0;font-size:15px;color:var(--mute)}
+.rows{list-style:none;margin:0;padding:0}
+.rows li{display:grid;grid-template-columns:84px minmax(0,1fr) auto;gap:16px;padding:12px 0;border-bottom:1px solid var(--line);align-items:center}
+.rows b{display:block;font-weight:700}
+.rows span{color:var(--mute);font-size:15px}
+.rows time{color:var(--mute);white-space:nowrap;font-variant-numeric:tabular-nums;font-size:15px}
+footer{background:var(--sky);color:var(--mute);font-size:15px}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.photo.pic{border:0;padding:0;object-fit:cover;width:100%;display:block;box-shadow:0 1px 0 var(--line)}
+.note{display:flex;align-items:center;gap:8px;margin:8px 0 0;font-size:14px;color:var(--mute)}
+.note img{width:28px;height:28px;border-radius:50%;object-fit:cover}
+@media(max-width:980px){.pics{grid-template-columns:170px 136px}.figs{grid-column:1/-1;grid-template-columns:repeat(4,minmax(0,1fr))}.proj,.oss{grid-template-columns:repeat(2,minmax(0,1fr))}.pub{grid-template-columns:160px minmax(0,1fr)}.pub .cite{grid-column:2;text-align:left;display:flex;gap:14px}}
+@media(max-width:700px){.two{grid-template-columns:minmax(0,1fr)}.hero{grid-template-columns:minmax(0,1fr);gap:20px}.pics{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);max-width:340px}.hero .figs{grid-template-columns:repeat(2,minmax(0,1fr))}.photo{border-radius:14px;font-size:12px;padding:6px}.photo svg{width:32px;height:32px;margin-bottom:2px}.hero .txt{display:contents}.hero .txt>.lede,.hero .txt>.links{grid-column:1/-1}.figs{grid-template-columns:repeat(2,minmax(0,1fr))}.proj,.oss{grid-template-columns:minmax(0,1fr)}.pub{grid-template-columns:minmax(0,1fr)}.pub .cite{grid-column:1}.thumb{max-width:360px}.fig{height:220px}nav a.opt{display:none}}
+@media(prefers-reduced-motion:no-preference){.tlbar{animation:grow .9s cubic-bezier(.2,.7,.2,1) both;transform-box:fill-box;transform-origin:left}@keyframes grow{from{transform:scaleX(0)}}}
+
+.logo{width:84px;height:52px;object-fit:contain;background:#fff;border:1px solid var(--line);border-radius:12px;padding:6px;display:block}
+.logo.blank{background:var(--panel)}
+.exp{display:grid;gap:0}
+.job{display:grid;grid-template-columns:96px minmax(0,1fr);gap:20px;padding:20px 0;border-bottom:1px solid var(--line)}
+.job .logo{width:96px;height:72px;padding:10px;border-radius:16px}
+.jh{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:baseline}
+.jh h3{margin:0;font-size:20px}
+.jh time{color:var(--mute);font-size:15px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.job ul{margin:6px 0 0;padding-left:18px;color:var(--ink)}
+.job li{margin:3px 0}
+.cvlinks{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
+.cvl{display:flex;justify-content:space-between;align-items:center;gap:12px;background:var(--sky);border-radius:14px;padding:18px 20px;text-decoration:none;font-size:18px}
+.cvl span{font-size:13px;font-weight:700;color:var(--onblue);background:var(--blue);border-radius:6px;padding:2px 8px}
+.cvl:hover{outline:2px solid var(--blue)}
+@media(max-width:600px){.job{grid-template-columns:64px minmax(0,1fr);gap:14px}.job .logo{width:64px;height:48px;padding:6px;border-radius:12px}.rows li{grid-template-columns:64px minmax(0,1fr)}.rows time{grid-column:2}.logo{width:64px;height:44px}}
+</style>
+</head>
+<body>
+<nav class="band"><div class="wrap"><b data-t="name"></b><a href="#experience" data-t="n_exp"></a><a href="#research" data-t="n_pub"></a><a class="opt" href="#work" data-t="n_work"></a><a class="opt" href="#cv" data-t="n_cv"></a>
+<span class="tg" role="group" aria-label="Language"><button type="button" data-lang="en">EN</button><button type="button" data-lang="ko">한국어</button></span>
+<span class="tg" role="group" aria-label="Theme"><button type="button" data-theme-btn="light" aria-label="Light">☀</button><button type="button" data-theme-btn="dark" aria-label="Dark">☾</button></span></div></nav>
+
+<header class="band"><div class="wrap">
+  <div class="hero">
+    <div class="pics"><figure><img id="me" alt="Daehui Kim"></figure><figure id="petfig"><img id="dog" alt="Gure, a Pomeranian"><figcaption id="gcap"></figcaption></figure></div>
+    <div class="txt">
+      <div><h1 data-t="name"></h1><p class="alt" data-t="altname"></p></div>
+      <p class="lede" id="lede"></p>
+      <div class="links" id="links"></div>
+    </div>
+    <div class="figs" id="figs"></div>
+  </div>
+  <div class="tlhead"><h2 data-t="tl"></h2><div class="key" id="key"></div></div>
+  <div class="fig" id="tl"></div>
+</div></header>
+
+<section class="band" id="about"><div class="wrap two">
+  <div class="about">
+    <div class="sh"><h2 data-t="h_about"></h2><span class="src" data-t="s_readme"></span></div>
+    <div id="aboutp"></div>
+    <div class="interests" id="interests"></div>
+  </div>
+  <div>
+    <div class="sh"><h2 data-t="h_news"></h2></div>
+    <ul class="news" id="news"></ul>
+  </div>
+</div></section>
+
+<section class="band sec" id="experience"><div class="wrap">
+  <div class="sh"><h2 data-t="h_exp"></h2></div>
+  <div class="exp" id="exp"></div>
+</div></section>
+
+<section class="band sec" id="research"><div class="wrap">
+  <div class="sh"><h2 data-t="h_pub"></h2><span class="src" data-t="s_scholar"></span></div>
+  <div class="filters" id="filters"></div>
+  <ul class="pubs" id="pubs"></ul>
+</div></section>
+
+<section class="band sec" id="work"><div class="wrap">
+  <div class="sh"><h2 data-t="h_work"></h2></div>
+  <div class="proj" id="proj"></div>
+</div></section>
+
+<section class="band sec" id="oss"><div class="wrap">
+  <div class="sh"><h2 data-t="h_oss"></h2><span class="src" data-t="s_gh"></span></div>
+  <div class="oss" id="repos"></div>
+</div></section>
+
+<section class="band sec" id="patents"><div class="wrap two">
+  <div><div class="sh"><h2 data-t="h_pat"></h2></div><ul class="rows" id="pat"></ul></div>
+  <div><div class="sh"><h2 data-t="h_hon"></h2></div><ul class="rows" id="hon"></ul></div>
+</div></section>
+
+<section class="band sec" id="education"><div class="wrap two">
+  <div><div class="sh"><h2 data-t="h_edu"></h2></div><ul class="rows" id="edu"></ul></div>
+  <div><div class="sh"><h2 data-t="h_svc"></h2></div><ul class="rows" id="svc"></ul></div>
+</div></section>
+
+<section class="band sec cvband" id="cv"><div class="wrap">
+  <div class="sh"><h2 data-t="h_cv"></h2><span class="src" data-t="s_cv"></span></div>
+  <div class="cvlinks" id="cvlinks"></div>
+</div></section>
+
+<footer class="band"><div class="wrap"><span data-t="foot"></span><span id="sync"></span></div></footer>
+
+<script>
+{
+const S=__DATA__;
+const C=S.cv;
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const url=u=>/^(https?:|assets\/|files\/|#|cv-)/.test(String(u||''))?esc(u):'#';
+const T={
+en:{n_exp:'Experience',n_pub:'Research',n_work:'Projects',n_cv:'CV',tl:'2017 to now',k:['Education','Industry','Paper','Patent'],f:['International papers','First-author','Patent filings','Citations (Scholar)'],
+h_about:'About',s_readme:'Synced from GitHub profile README',h_news:'News',h_exp:'Experience',h_pub:'Publications',s_scholar:'Citations synced daily from Google Scholar',fl:['All','First author','Conference','Workshop'],cited:'cited',
+h_work:'Industry projects at KT',h_oss:'Open-source research code',s_gh:'Stars synced from GitHub',syncing:'syncing',h_pat:'Patents and software',h_hon:'Honors',h_edu:'Education',h_svc:'Service and teaching',
+h_cv:'CV and portfolio',s_cv:'Rebuilt from the same data as this page',cv_en:'CV (English)',cv_ko:'CV (Korean)',pf:'Portfolio',pdf:'PDF',
+foot:'Built from cv.yml and Google Scholar. Rebuilt by GitHub Actions every day.',sync:'Last synced',papers:'papers',patents:'patents',noimg:'No figure',now:'Present'},
+ko:{n_exp:'경력',n_pub:'연구',n_work:'프로젝트',n_cv:'CV',tl:'2017년부터 지금까지',k:['학력','경력','논문','특허'],f:['국제 학술대회 논문','제1저자','특허 출원','인용수 (Scholar)'],
+h_about:'소개',s_readme:'GitHub 프로필 README에서 동기화',h_news:'소식',h_exp:'경력',h_pub:'논문',s_scholar:'인용수는 Google Scholar에서 매일 동기화',fl:['전체','제1저자','학회','워크숍'],cited:'인용',
+h_work:'KT 프로젝트',h_oss:'오픈소스 연구 코드',s_gh:'스타 수는 GitHub에서 동기화',syncing:'동기화 대기',h_pat:'특허·소프트웨어',h_hon:'수상',h_edu:'학력',h_svc:'봉사·교육',
+h_cv:'CV·포트폴리오',s_cv:'이 페이지와 같은 데이터로 자동 생성',cv_en:'영문 CV',cv_ko:'국문 CV',pf:'포트폴리오',pdf:'PDF',
+foot:'cv.yml과 Google Scholar로 만들어지고, GitHub Actions가 매일 다시 빌드합니다.',sync:'마지막 동기화',papers:'편',patents:'특허',noimg:'그림 없음',now:'현재'}};
+let lang='en',theme='light',cur=0;
+try{lang=localStorage.getItem('lang')||(navigator.language||'').startsWith('ko')&&'ko'||lang;theme=localStorage.getItem('theme')||theme}catch(e){}
+const L=o=>o&&typeof o==='object'&&!Array.isArray(o)?(o[lang]??o.en??''):(o??'');
+const $=id=>document.getElementById(id);
+const P=C.profile;
+$('me').src=P.photo;
+if(P.pet){$('dog').src=P.pet.photo}else{$('petfig').hidden=true}
+const pubs=C.publications.filter(p=>p.site!==false);
+const ym=s=>{if(!s||s==='now')return new Date().getFullYear()+new Date().getMonth()/12;const[y,m]=String(s).split(/[-.]/).map(Number);return y+((m||1)-1)/12};
+const fmt=s=>{if(!s)return'';if(s==='now')return T[lang].now;const[y,m]=String(s).split('-');return m?`${y}.${m}`:y};
+const logo=(src,alt)=>src?`<img class="logo" src="${url(src)}" alt="${esc(alt)}" loading="lazy">`:`<span class="logo blank"></span>`;
+const rows=(id,a)=>{$(id).innerHTML=a.filter(x=>x.site!==false).map(x=>`<li>${logo(x.logo,L(x.title))}<div><b>${esc(L(x.title)||L(x.degree))}</b>${L(x.detail)?`<span>${esc(L(x.detail))}</span>`:''}</div><time>${esc(x.date||'')}</time></li>`).join('')};
+const hl=a=>esc(a).replace(/Daehui Kim\*?/,m=>`<b>${m}</b>`);
+const renderPubs=()=>{
+ const t=T[lang];$('filters').innerHTML=t.fl.map((f,i)=>`<button type="button" aria-pressed="${i===cur}" data-i="${i}">${esc(f)}</button>`).join('');
+ const F=pubs.filter(p=>cur===0||(cur===1?p.first:p.kind===['','','conference','workshop'][cur]));
+ $('pubs').innerHTML=F.map(p=>`<li class="pub">${p.image?`<div class="thumb" style="background-image:url('${url(p.image)}')" role="img" aria-label="Figure"></div>`:`<div class="thumb none">${esc(t.noimg)}</div>`}<div><span class="venue${p.first?' me':''}">${esc(p.venue)}</span><p class="pt">${esc(lang==='ko'&&p.title_ko?p.title_ko:p.title)}</p><p class="au">${hl(p.authors)}</p>${p.note?`<p class="note">${P.pet?`<img src="${url(P.pet.photo)}" alt="">`:''}${esc(L(p.note))}</p>`:''}</div><div class="cite">${Object.entries(p.links||{}).map(([k,u])=>`<a href="${url(u)}">${esc(k)}</a>`).join('')}<span>${esc(t.cited)} ${p.cited??'—'}</span></div></li>`).join('');
+};
+function render(){
+ const t=T[lang];document.documentElement.lang=lang;document.documentElement.dataset.theme=theme;
+ const name=P.name;t.name=L(name);t.altname=lang==='ko'?name.en:name.ko;
+ document.querySelectorAll('[data-t]').forEach(e=>{e.textContent=t[e.dataset.t]??''});
+ document.querySelectorAll('[data-lang]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===lang));
+ document.querySelectorAll('[data-theme-btn]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.themeBtn===theme));
+ $('lede').textContent=L(P.lede);$('gcap').textContent=P.pet?L(P.pet.caption):'';
+ const lk=C.links,ln=[['GitHub',lk.github],['Google Scholar',S.scholar_url],['ACL Anthology',lk.acl],['LinkedIn',lk.linkedin],['CV (PDF)',`cv-${lang}.pdf`]];
+ $('links').innerHTML=ln.filter(x=>x[1]).map(([n,u])=>`<a href="${url(u)}">${esc(n)}</a>`).join('');
+ const intl=pubs.filter(p=>p.kind==='conference'||p.kind==='workshop').length,firsts=pubs.filter(p=>p.first&&(p.kind==='conference'||p.kind==='workshop')).length;
+ const npat=C.patents.filter(p=>/patent|특허/i.test(L(p.title))).length;
+ $('figs').innerHTML=[intl,firsts,npat,S.totals?.citations??'—'].map((n,i)=>`<div><strong>${esc(n)}</strong><span>${esc(t.f[i])}</span></div>`).join('');
+ const kc=['background:var(--blue2)','background:var(--blue)','background:var(--ink);border-radius:50%','background:var(--amber);transform:rotate(45deg)'];
+ $('key').innerHTML=t.k.map((k,i)=>`<span><i style="${kc[i]}"></i>${esc(k)}</span>`).join('');
+ $('aboutp').innerHTML=(L(P.about)||[]).map(x=>`<p>${esc(x)}</p>`).join('');
+ $('interests').innerHTML=(L(P.interests)||[]).map(x=>`<span>${esc(x)}</span>`).join('');
+ $('news').innerHTML=C.news.map(n=>`<li><time>${esc(L(n.date))}</time><span>${esc(L(n.text))}</span></li>`).join('');
+ $('exp').innerHTML=C.experience.filter(x=>x.site!==false).map(x=>`<article class="job">${logo(x.logo,L(x.org))}<div><div class="jh"><h3>${esc(L(x.org))}</h3><time>${esc(fmt(x.start))} – ${esc(fmt(x.end))}</time></div><p class="role">${esc(L(x.title))}</p><ul>${(L(x.bullets)||[]).map(b=>`<li>${esc(b)}</li>`).join('')}</ul></div></article>`).join('');
+ $('proj').innerHTML=C.projects.map(p=>`<article class="pj">${p.image?`<div class="img" style="background-image:url('${url(p.image)}')" role="img" aria-label="${esc(L(p.title))}">${p.credit?`<a class="credit" href="${url(p.credit.url)}">${esc(p.credit.name)}</a>`:''}</div>`:`<div class="img mark">${esc(L(p.mark||p.title))}</div>`}<div class="body"><h3>${esc(L(p.title))}</h3><p class="role">${esc(L(p.role))}</p><p>${esc(L(p.text))}</p><div class="tags">${(p.tags||[]).map(x=>`<span>${esc(x)}</span>`).join('')}</div></div></article>`).join('');
+ $('repos').innerHTML=C.repos.map(r=>`<a class="repo" href="${url(r.repo?'https://github.com/'+r.repo:lk.github)}"><h3>${esc(r.name)}<span>★ ${r.stars==null?esc(t.syncing):esc(r.stars)}</span></h3><p>${esc(L(r.text))}</p></a>`).join('');
+ rows('pat',C.patents);rows('hon',C.honors);
+ rows('edu',C.education.map(e=>({...e,title:{en:`${L({en:e.degree.en})}, ${e.school.en}`,ko:`${e.school.ko} ${e.degree.ko}`},date:`${String(e.start).slice(0,4)}–${String(e.end).slice(0,4)}`})));
+ rows('svc',C.service);
+ const cvs=[['cv-en.pdf',t.cv_en],['cv-ko.pdf',t.cv_ko]];if(lk.portfolio_pdf)cvs.push([lk.portfolio_pdf,t.pf]);
+ $('cvlinks').innerHTML=cvs.map(([u,n])=>`<a class="cvl" href="${url(u)}"><b>${esc(n)}</b><span>${esc(t.pdf)}</span></a>`).join('');
+ $('sync').textContent=S.synced?`${t.sync}: ${S.synced}`:'';
+ renderPubs();draw();
+}
+document.addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.lang){lang=b.dataset.lang;try{localStorage.setItem('lang',lang)}catch(_){}render()}
+ else if(b.dataset.themeBtn){theme=b.dataset.themeBtn;try{localStorage.setItem('theme',theme)}catch(_){}render()}
+ else if(b.dataset.i){cur=+b.dataset.i;renderPubs()}});
+const tl=$('tl');
+function draw(){
+ const W=tl.clientWidth,H=tl.clientHeight;if(!W)return;const t=T[lang],y0=2017,y1=new Date().getFullYear()+1,x=v=>(v-y0)/(y1-y0)*(W-8);
+ const lanes={edu:24,work:80,pap:142,pat:184},bh=32;let s='';
+ for(let y=y0;y<y1;y++){if(W<520&&y%2)continue;s+=`<line x1="${x(y)}" x2="${x(y)}" y1="6" y2="${H-24}" stroke="var(--line)"/><text x="${x(y)+3}" y="${H-5}" style="fill:var(--mute)">${y}</text>`}
+ const bar=(a,lane,fill,tc)=>a.forEach(b=>{const lb=L(b.label),x0=x(ym(b.start)),w=Math.max(x(ym(b.end))-x0,4);s+=`<rect class="tlbar" x="${x0}" y="${lane}" width="${w}" height="${bh}" rx="6" fill="${fill}"/>`;if(lb.length*7.4+14<w)s+=`<text x="${x0+8}" y="${lane+21}" style="fill:${tc};stroke:none">${esc(lb)}</text>`;else if(W>=700)s+=`<text x="${x0}" y="${lane-6}">${esc(lb)}</text>`});
+ bar(C.timeline.education,lanes.edu,'var(--blue2)','var(--ink)');bar(C.timeline.work,lanes.work,'var(--blue)','var(--onblue)');
+ const ds=pubs.map(p=>ym(p.date)),dmin=Math.min(...ds);
+ s+=`<line x1="${x(dmin)}" x2="${x(ym('now'))}" y1="${lanes.pap}" y2="${lanes.pap}" stroke="var(--line)" stroke-width="2"/>`;
+ const seen={};pubs.forEach(p=>{seen[p.date]=(seen[p.date]||0)+1;s+=`<circle cx="${x(ym(p.date))}" cy="${lanes.pap-(seen[p.date]-1)*12}" r="${W<520?4:5.5}" fill="${p.first?'var(--ink)':'var(--sky)'}" stroke="var(--ink)" stroke-width="2"><title>${esc(p.venue)}: ${esc(p.title)}</title></circle>`});
+ s+=`<text x="${x(dmin)-10}" y="${lanes.pap+4}" text-anchor="end">${lang==='ko'?'논문 '+pubs.length+'편':pubs.length+' papers'}</text>`;
+ C.patents.filter(p=>p.timeline).forEach(p=>{const cx=x(ym(p.timeline)),cy=lanes.pat;s+=`<rect x="${cx-6}" y="${cy-6}" width="12" height="12" fill="var(--amber)" transform="rotate(45 ${cx} ${cy})"/>`});
+ s+=`<text x="${x(dmin)-10}" y="${lanes.pat+5}" text-anchor="end">${esc(t.patents)}</text>`;
+ tl.innerHTML=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Career timeline">${s}</svg>`;
+}
+const tro=new ResizeObserver(draw);tro.observe(tl);
+render();
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,105 @@
+{%- set c = cv -%}
+{%- set p = c.profile -%}
+{%- macro ym(s) -%}{% if s == 'now' %}{{ 'Present' if lang == 'en' else '현재' }}{% else %}{{ s|string|replace('-', '.') }}{% endif %}{%- endmacro -%}
+{%- set H = {
+  'exp': {'en':'Work Experience','ko':'경력'}, 'edu': {'en':'Education','ko':'학력'},
+  'pub': {'en':'Publications','ko':'논문'}, 'proj': {'en':'Selected Projects','ko':'주요 프로젝트'},
+  'pat': {'en':'Patents & Software','ko':'특허·소프트웨어'}, 'hon': {'en':'Honors & Awards','ko':'수상'},
+  'svc': {'en':'Service & Teaching','ko':'학술 봉사·교육'}, 'skill': {'en':'Interests & Skills','ko':'관심 분야·기술'},
+  'focus': {'en':'Focus','ko':'관심 분야'}, 'tech': {'en':'Programming & Frameworks','ko':'기술'}, 'lang': {'en':'Languages','ko':'언어'},
+  'eq': {'en':'* Equal contribution. Citation counts from Google Scholar.','ko':'* 공동 제1저자. 인용수는 Google Scholar 기준.'},
+  'upd': {'en':'Last updated','ko':'최종 수정'}, 'cited': {'en':'cited','ko':'인용'} } -%}
+<!doctype html>
+<html lang="{{ lang }}">
+<head>
+<meta charset="utf-8">
+<title>{{ p.name|tr(lang) }} CV</title>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;800&family=Noto+Sans+KR:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+@page{size:A4}
+*{box-sizing:border-box}
+body{margin:0;font:9.6pt/1.45 {% if lang=='ko' %}"Noto Sans KR",{% endif %}"Schibsted Grotesk","Noto Sans KR",sans-serif;color:#1b1e2e;{% if lang=='ko' %}word-break:keep-all;{% endif %}}
+a{color:#2f54eb;text-decoration:none}
+header{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:2.5px solid #2f54eb;padding-bottom:8px;margin-bottom:6px}
+h1{font-size:24pt;line-height:1;margin:0;font-weight:800;letter-spacing:-.02em}
+.alt{color:#5d6377;font-size:11pt;margin-left:8px;font-weight:500}
+.sub{margin-top:5px;color:#5d6377}
+.contact{text-align:right;color:#5d6377;font-size:8.6pt;line-height:1.5}
+h2{font-size:11pt;color:#2f54eb;margin:14px 0 4px;padding-bottom:2px;border-bottom:1px solid #dfe4f3;font-weight:800}
+.item{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:12px;margin:5px 0;break-inside:avoid}
+.item b{font-weight:700}
+.item .r{color:#5d6377;white-space:nowrap;text-align:right;font-variant-numeric:tabular-nums}
+.item .m{grid-column:1/-1;color:#5d6377}
+ul{margin:2px 0 0;padding-left:15px}
+li{margin:1px 0}
+.pt{font-weight:700}
+.au{color:#5d6377}
+.au b{color:#1b1e2e}
+.v{font-style:italic}
+.note{color:#5d6377;font-size:8.4pt;margin-top:2px}
+.foot{margin-top:14px;color:#9aa0b4;font-size:8pt;text-align:right}
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <h1>{{ p.name|tr(lang) }}<span class="alt">{{ p.name.en if lang=='ko' else p.name.ko }}</span></h1>
+    <div class="sub">{{ p.role|tr(lang) }} · {{ p.org|tr(lang) }}</div>
+  </div>
+  <div class="contact">
+    {{ p.location|tr(lang) }}{% if p.email %}<br>{{ p.email }}{% endif %}<br>
+    <a href="{{ c.links.github }}">{{ c.links.github|replace('https://','') }}</a>
+    {% if scholar_url %}<br><a href="{{ scholar_url }}">Google Scholar</a>{% endif %}
+    {% if c.links.linkedin %}<br><a href="{{ c.links.linkedin }}">LinkedIn</a>{% endif %}
+  </div>
+</header>
+
+<h2>{{ H.exp[lang] }}</h2>
+{% for x in c.experience if x.cv is not sameas false %}
+<div class="item"><div><b>{{ x.org|tr(lang) }}</b> · {{ x.title|tr(lang) }}</div><div class="r">{{ ym(x.start) }} – {{ ym(x.end) }}</div>
+  <div class="m" style="color:inherit"><ul>{% for b in x.bullets|tr(lang) %}<li>{{ b }}</li>{% endfor %}</ul></div></div>
+{% endfor %}
+
+<h2>{{ H.edu[lang] }}</h2>
+{% for e in c.education %}
+<div class="item"><div><b>{{ e.school|tr(lang) }}</b> · {{ e.degree|tr(lang) }}</div><div class="r">{{ ym(e.start) }} – {{ ym(e.end) }}</div>
+  {% if e.detail %}<div class="m">{{ e.detail|tr(lang) }}</div>{% endif %}</div>
+{% endfor %}
+
+<h2>{{ H.pub[lang] }}</h2>
+{% for x in c.publications if x.cv is not sameas false and not x.auto %}
+<div class="item"><div><span class="pt">{{ x.title_ko if (lang=='ko' and x.title_ko) else x.title }}</span><br>
+  <span class="au">{{ x.authors|replace('Daehui Kim', '<b>Daehui Kim</b>')|safe }}</span><br><span class="v">{{ x.venue }}</span>
+  {% for k, u in (x.links or {}).items() %} · <a href="{{ u }}">{{ k }}</a>{% endfor %}{% if x.cited %} · {{ H.cited[lang] }} {{ x.cited }}{% endif %}</div>
+  <div class="r">{{ ym(x.date) }}</div></div>
+{% endfor %}
+<div class="note">{{ H.eq[lang] }}</div>
+
+<h2>{{ H.proj[lang] }}</h2>
+{% for x in c.projects if x.cv is not sameas false %}
+<div class="item"><div><b>{{ x.title|tr(lang) }}</b> · {{ x.role|tr(lang) }}</div><div class="r"></div><div class="m" style="color:inherit">{{ x.text|tr(lang) }}</div></div>
+{% endfor %}
+
+<h2>{{ H.pat[lang] }}</h2>
+{% for x in c.patents if x.cv is not sameas false %}
+<div class="item"><div><b>{{ x.title|tr(lang) }}</b>{% if x.detail %} · {{ x.detail|tr(lang) }}{% endif %}</div><div class="r">{{ x.date }}</div></div>
+{% endfor %}
+
+<h2>{{ H.hon[lang] }}</h2>
+{% for x in c.honors if x.cv is not sameas false %}
+<div class="item"><div><b>{{ x.title|tr(lang) }}</b>{% if x.detail %} · {{ x.detail|tr(lang) }}{% endif %}</div><div class="r">{{ x.date }}</div></div>
+{% endfor %}
+
+<h2>{{ H.svc[lang] }}</h2>
+{% for x in c.service if x.cv is not sameas false %}
+<div class="item"><div><b>{{ x.title|tr(lang) }}</b>{% if x.detail %} · {{ x.detail|tr(lang) }}{% endif %}</div><div class="r">{{ x.date }}</div></div>
+{% endfor %}
+
+<h2>{{ H.skill[lang] }}</h2>
+<div class="item"><div><b>{{ H.focus[lang] }}:</b> {{ (p.interests|tr(lang))|join(', ') }}</div></div>
+<div class="item"><div><b>{{ H.tech[lang] }}:</b> {{ p.skills|tr(lang) }}</div></div>
+<div class="item"><div><b>{{ H.lang[lang] }}:</b> {{ p.languages|tr(lang) }}</div></div>
+
+<div class="foot">{{ H.upd[lang] }}: {{ today }}</div>
+</body>
+</html>
