@@ -69,12 +69,10 @@ h2{font-size:clamp(26px,2.8vw,34px);line-height:1.15;letter-spacing:-.02em;margi
 .src{font-size:14px;color:var(--mute);display:inline-flex;align-items:center;gap:8px}
 .src::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--amber);box-shadow:0 0 0 3px color-mix(in srgb,var(--amber) 30%,transparent)}
 .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px)}
-.aboutp{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,40px);margin-bottom:22px}
-.aboutp p{margin:0;font-size:16.5px;line-height:1.7;padding-top:16px;border-top:2px solid var(--blue)}
-.aboutp p:first-child{font-size:18px;line-height:1.6;font-weight:500}
+.aboutp p{margin:0 0 16px;font-size:17.5px;line-height:1.75}
+.aboutp p:last-child{margin-bottom:0}
 .below{margin-top:clamp(40px,5vw,64px)}
-@media(max-width:900px){.aboutp{grid-template-columns:minmax(0,1fr)}.aboutp p{border-top:0;padding-top:0}.aboutp p:first-child{border-left:3px solid var(--blue);padding-left:14px}}
-.interests{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.interests{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
 .stack{display:grid;gap:0}
 .stack div{display:grid;grid-template-columns:170px minmax(0,1fr);gap:14px;align-items:baseline;border-bottom:1px solid var(--line);padding:10px 0}
 .stack b{font-size:14px;color:var(--mute);font-weight:600}
@@ -166,11 +164,10 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
   <div class="about">
     <div class="sh"><h2 data-t="h_about"></h2><span class="src" data-t="s_readme"></span></div>
     <div class="aboutp" id="aboutp"></div>
-    <div class="interests" id="interests"></div>
   </div>
   <div class="two below">
     <div><div class="sh"><h2 data-t="h_news"></h2></div><ul class="news" id="news"></ul></div>
-    <div><div class="sh"><h2 data-t="h_stack"></h2></div><div class="stack" id="stack"></div></div>
+    <div><div class="sh"><h2 data-t="h_stack"></h2></div><div class="stack" id="stack"></div><div class="interests" id="interests"></div></div>
   </div>
 </div></section>
 
