@@ -44,7 +44,6 @@ header.band{background:var(--sky)}
 .pics figure{margin:0}
 .pics img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:18px;display:block}
 .pics figcaption{font-size:13px;color:var(--mute);margin-top:6px;line-height:1.35}
-.hero .figs{grid-column:1/-1;grid-template-columns:repeat(4,minmax(0,1fr))}
 .photo{aspect-ratio:4/5;border-radius:20px;border:2px dashed color-mix(in srgb,var(--blue) 45%,transparent);background:var(--bg);display:grid;place-items:center;text-align:center;color:var(--mute);font-size:14px;padding:12px}
 .photo svg{width:56px;height:56px;display:block;margin:0 auto 8px;stroke:var(--blue);fill:none;stroke-width:1.5}
 h1{font-size:clamp(42px,5.6vw,68px);line-height:1.04;letter-spacing:-.03em;margin:0 0 4px;font-weight:800}
@@ -54,10 +53,6 @@ h1{font-size:clamp(42px,5.6vw,68px);line-height:1.04;letter-spacing:-.03em;margi
 .links a{background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:7px 15px;text-decoration:none;font-weight:500;font-size:15px}
 .links a:hover{border-color:var(--blue)}
 .links a.todo{border-style:dashed;color:var(--mute)}
-.figs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.figs div{background:var(--bg);border-radius:14px;padding:16px 16px 14px}
-.figs strong{display:block;font-size:clamp(32px,3.6vw,44px);line-height:1;letter-spacing:-.02em;color:var(--blue);font-variant-numeric:tabular-nums}
-.figs span{color:var(--mute);font-size:14px}
 .tlhead{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:baseline;margin-top:clamp(32px,4vw,52px)}
 .key{display:flex;gap:16px;flex-wrap:wrap;font-size:14px;color:var(--mute)}
 .key i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
@@ -72,6 +67,11 @@ h2{font-size:clamp(26px,2.8vw,34px);line-height:1.15;letter-spacing:-.02em;margi
 .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px)}
 .about p{margin:0 0 14px}
 .interests{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.stack{display:grid;gap:0;margin-top:26px}
+.stack div{display:grid;grid-template-columns:170px minmax(0,1fr);gap:14px;align-items:baseline;border-top:1px solid var(--line);padding:11px 0}
+.stack b{font-size:14px;color:var(--mute);font-weight:600}
+.stack span{font-size:15px;line-height:1.5}
+@media(max-width:600px){.stack div{grid-template-columns:minmax(0,1fr);gap:2px}}
 .interests span{background:var(--sky);color:var(--ink);border-radius:8px;padding:7px 13px;font-weight:500;font-size:15px}
 .news{list-style:none;margin:0;padding:0}
 .news li{display:grid;grid-template-columns:5.8em minmax(0,1fr);gap:14px;padding:10px 0;border-bottom:1px solid var(--line)}
@@ -150,7 +150,6 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
       <p class="lede" id="lede"></p>
       <div class="links" id="links"></div>
     </div>
-    <div class="figs" id="figs"></div>
   </div>
   <div class="tlhead"><h2 data-t="tl"></h2><div class="key" id="key"></div></div>
   <div class="fig" id="tl"></div>
@@ -161,6 +160,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
     <div class="sh"><h2 data-t="h_about"></h2><span class="src" data-t="s_readme"></span></div>
     <div id="aboutp"></div>
     <div class="interests" id="interests"></div>
+    <div class="stack" id="stack"></div>
   </div>
   <div>
     <div class="sh"><h2 data-t="h_news"></h2></div>
@@ -213,18 +213,18 @@ const C=S.cv;
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const url=u=>/^(https?:|assets\/|files\/|#|cv-)/.test(String(u||''))?esc(u):'#';
 const T={
-en:{n_exp:'Experience',n_pub:'Research',n_work:'Projects',n_cv:'CV',tl:'2017 to now',k:['Education','Industry','Paper','Patent'],f:['International papers','First-author','Patent filings','Citations (Scholar)'],
-h_about:'About',s_readme:'Synced from GitHub profile README',h_news:'News',h_exp:'Experience',h_pub:'Publications',s_scholar:'Citations synced daily from Google Scholar',fl:['All','First author','Conference','Workshop'],cited:'cited',
+en:{n_exp:'Experience',n_pub:'Research',n_work:'Projects',n_cv:'CV',tl:'2017 to now',k:['Education','Industry','Paper','Patent'],
+h_about:'About',s_readme:'Synced from GitHub profile README',h_news:'News',h_exp:'Experience',h_pub:'Publications',s_scholar:'New papers sync from Google Scholar',fl:['All','First author','Conference','Workshop'],cited:'cited',
 h_work:'Industry projects at KT',h_oss:'Open-source research code',s_gh:'Stars synced from GitHub',syncing:'syncing',h_pat:'Patents and software',h_hon:'Honors',h_edu:'Education',h_svc:'Service and teaching',
 h_cv:'CV and portfolio',s_cv:'Rebuilt from the same data as this page',cv_en:'CV (English)',cv_ko:'CV (Korean)',pf:'Portfolio',pdf:'PDF',
 foot:'Built from cv.yml and Google Scholar. Rebuilt by GitHub Actions every day.',sync:'Last synced',papers:'papers',patents:'patents',noimg:'No figure',now:'Present'},
-ko:{n_exp:'경력',n_pub:'연구',n_work:'프로젝트',n_cv:'CV',tl:'2017년부터 지금까지',k:['학력','경력','논문','특허'],f:['국제 학술대회 논문','제1저자','특허 출원','인용수 (Scholar)'],
-h_about:'소개',s_readme:'GitHub 프로필 README에서 동기화',h_news:'소식',h_exp:'경력',h_pub:'논문',s_scholar:'인용수는 Google Scholar에서 매일 동기화',fl:['전체','제1저자','학회','워크숍'],cited:'인용',
+ko:{n_exp:'경력',n_pub:'연구',n_work:'프로젝트',n_cv:'CV',tl:'2017년부터 지금까지',k:['학력','경력','논문','특허'],
+h_about:'소개',s_readme:'GitHub 프로필 README에서 동기화',h_news:'소식',h_exp:'경력',h_pub:'논문',s_scholar:'새 논문은 Google Scholar에서 자동 반영',fl:['전체','제1저자','학회','워크숍'],cited:'인용',
 h_work:'KT 프로젝트',h_oss:'오픈소스 연구 코드',s_gh:'스타 수는 GitHub에서 동기화',syncing:'동기화 대기',h_pat:'특허·소프트웨어',h_hon:'수상',h_edu:'학력',h_svc:'봉사·교육',
 h_cv:'CV·포트폴리오',s_cv:'이 페이지와 같은 데이터로 자동 생성',cv_en:'영문 CV',cv_ko:'국문 CV',pf:'포트폴리오',pdf:'PDF',
 foot:'cv.yml과 Google Scholar로 만들어지고, GitHub Actions가 매일 다시 빌드합니다.',sync:'마지막 동기화',papers:'편',patents:'특허',noimg:'그림 없음',now:'현재'}};
 let lang='en',theme='light',cur=0;
-try{lang=localStorage.getItem('lang')||(navigator.language||'').startsWith('ko')&&'ko'||lang;theme=localStorage.getItem('theme')||theme}catch(e){}
+try{lang=localStorage.getItem('lang')||lang;theme=localStorage.getItem('theme')||theme}catch(e){}
 const L=o=>o&&typeof o==='object'&&!Array.isArray(o)?(o[lang]??o.en??''):(o??'');
 const $=id=>document.getElementById(id);
 const P=C.profile;
@@ -239,7 +239,7 @@ const hl=a=>esc(a).replace(/Daehui Kim\*?/,m=>`<b>${m}</b>`);
 const renderPubs=()=>{
  const t=T[lang];$('filters').innerHTML=t.fl.map((f,i)=>`<button type="button" aria-pressed="${i===cur}" data-i="${i}">${esc(f)}</button>`).join('');
  const F=pubs.filter(p=>cur===0||(cur===1?p.first:p.kind===['','','conference','workshop'][cur]));
- $('pubs').innerHTML=F.map(p=>`<li class="pub">${p.image?`<div class="thumb" style="background-image:url('${url(p.image)}')" role="img" aria-label="Figure"></div>`:`<div class="thumb none">${esc(t.noimg)}</div>`}<div><span class="venue${p.first?' me':''}">${esc(p.venue)}</span><p class="pt">${esc(lang==='ko'&&p.title_ko?p.title_ko:p.title)}</p><p class="au">${hl(p.authors)}</p>${p.note?`<p class="note">${P.pet?`<img src="${url(P.pet.photo)}" alt="">`:''}${esc(L(p.note))}</p>`:''}</div><div class="cite">${Object.entries(p.links||{}).map(([k,u])=>`<a href="${url(u)}">${esc(k)}</a>`).join('')}<span>${esc(t.cited)} ${p.cited??'—'}</span></div></li>`).join('');
+ $('pubs').innerHTML=F.map(p=>`<li class="pub">${p.image?`<div class="thumb" style="background-image:url('${url(p.image)}')" role="img" aria-label="Figure"></div>`:`<div class="thumb none">${esc(t.noimg)}</div>`}<div><span class="venue${p.first?' me':''}">${esc(p.venue)}</span><p class="pt">${esc(lang==='ko'&&p.title_ko?p.title_ko:p.title)}</p><p class="au">${hl(p.authors)}</p>${p.note?`<p class="note">${P.pet?`<img src="${url(P.pet.photo)}" alt="">`:''}${esc(L(p.note))}</p>`:''}</div><div class="cite">${Object.entries(p.links||{}).map(([k,u])=>`<a href="${url(u)}">${esc(k)}</a>`).join('')}</div></li>`).join('');
 };
 function render(){
  const t=T[lang];document.documentElement.lang=lang;document.documentElement.dataset.theme=theme;
@@ -252,11 +252,12 @@ function render(){
  $('links').innerHTML=ln.filter(x=>x[1]).map(([n,u])=>`<a href="${url(u)}">${esc(n)}</a>`).join('');
  const intl=pubs.filter(p=>p.kind==='conference'||p.kind==='workshop').length,firsts=pubs.filter(p=>p.first&&(p.kind==='conference'||p.kind==='workshop')).length;
  const npat=C.patents.filter(p=>/patent|특허/i.test(L(p.title))).length;
- $('figs').innerHTML=[intl,firsts,npat,S.totals?.citations??'—'].map((n,i)=>`<div><strong>${esc(n)}</strong><span>${esc(t.f[i])}</span></div>`).join('');
+ 
  const kc=['background:var(--blue2)','background:var(--blue)','background:var(--ink);border-radius:50%','background:var(--amber);transform:rotate(45deg)'];
  $('key').innerHTML=t.k.map((k,i)=>`<span><i style="${kc[i]}"></i>${esc(k)}</span>`).join('');
  $('aboutp').innerHTML=(L(P.about)||[]).map(x=>`<p>${esc(x)}</p>`).join('');
  $('interests').innerHTML=(L(P.interests)||[]).map(x=>`<span>${esc(x)}</span>`).join('');
+ $('stack').innerHTML=(P.stack||[]).map(g=>`<div><b>${esc(L(g.label))}</b><span>${esc(L(g.items))}</span></div>`).join('');
  $('news').innerHTML=C.news.map(n=>`<li><time>${esc(L(n.date))}</time><span>${esc(L(n.text))}</span></li>`).join('');
  $('exp').innerHTML=C.experience.filter(x=>x.site!==false).map(x=>`<article class="job">${logo(x.logo,L(x.org))}<div><div class="jh"><h3>${esc(L(x.org))}</h3><time>${esc(fmt(x.start))} – ${esc(fmt(x.end))}</time></div><p class="role">${esc(L(x.title))}</p><ul>${(L(x.bullets)||[]).map(b=>`<li>${esc(b)}</li>`).join('')}</ul></div></article>`).join('');
  $('proj').innerHTML=C.projects.map(p=>`<article class="pj">${p.image?`<div class="img" style="background-image:url('${url(p.image)}')" role="img" aria-label="${esc(L(p.title))}">${p.credit?`<a class="credit" href="${url(p.credit.url)}">${esc(p.credit.name)}</a>`:''}</div>`:`<div class="img mark">${esc(L(p.mark||p.title))}</div>`}<div class="body"><h3>${esc(L(p.title))}</h3><p class="role">${esc(L(p.role))}</p><p>${esc(L(p.text))}</p><div class="tags">${(p.tags||[]).map(x=>`<span>${esc(x)}</span>`).join('')}</div></div></article>`).join('');
@@ -284,7 +285,7 @@ function draw(){
  const ds=pubs.map(p=>ym(p.date)).concat(C.patents.filter(p=>p.timeline).map(p=>ym(p.timeline))),dmin=Math.min(...ds)-0.15;
  s+=`<line x1="${x(dmin)}" x2="${x(ym('now'))}" y1="${lanes.pap}" y2="${lanes.pap}" stroke="var(--line)" stroke-width="2"/>`;
  const seen={};pubs.forEach(p=>{seen[p.date]=(seen[p.date]||0)+1;s+=`<circle cx="${x(ym(p.date))}" cy="${lanes.pap-(seen[p.date]-1)*12}" r="${W<520?4:5.5}" fill="${p.first?'var(--ink)':'var(--sky)'}" stroke="var(--ink)" stroke-width="2"><title>${esc(p.venue)}: ${esc(p.title)}</title></circle>`});
- s+=`<text x="${x(dmin)-10}" y="${lanes.pap+4}" text-anchor="end">${lang==='ko'?'논문 '+pubs.length+'편':pubs.length+' papers'}</text>`;
+ s+=`<text x="${x(dmin)-10}" y="${lanes.pap+4}" text-anchor="end">${lang==='ko'?'논문':'papers'}</text>`;
  C.patents.filter(p=>p.timeline).forEach(p=>{const cx=x(ym(p.timeline)),cy=lanes.pat;s+=`<rect x="${cx-6}" y="${cy-6}" width="12" height="12" fill="var(--amber)" transform="rotate(45 ${cx} ${cy})"/>`});
  s+=`<text x="${x(dmin)-10}" y="${lanes.pat+5}" text-anchor="end">${esc(t.patents)}</text>`;
  tl.innerHTML=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Career timeline">${s}</svg>`;

@@ -70,7 +70,7 @@ li{margin:1px 0}
 {% for x in c.publications if x.cv is not sameas false and not x.auto %}
 <div class="item"><div><span class="pt">{{ x.title_ko if (lang=='ko' and x.title_ko) else x.title }}</span><br>
   <span class="au">{{ x.authors|replace('Daehui Kim', '<b>Daehui Kim</b>')|safe }}</span><br><span class="v">{{ x.venue }}</span>
-  {% for k, u in (x.links or {}).items() %} · <a href="{{ u }}">{{ k }}</a>{% endfor %}{% if x.cited %} · {{ H.cited[lang] }} {{ x.cited }}{% endif %}</div>
+  {% for k, u in (x.links or {}).items() %} · <a href="{{ u }}">{{ k }}</a>{% endfor %}</div>
   <div class="r">{{ ym(x.date) }}</div></div>
 {% endfor %}
 <div class="note">{{ H.eq[lang] }}</div>

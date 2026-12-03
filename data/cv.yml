@@ -21,20 +21,32 @@ profile:
       en: Gure, my Pomeranian. Yes, like the paper.
       ko: 포메라니안 구리. 논문 GuRE와 같은 이름이에요.
   lede:
-    en: Principal Research Engineer at KT’s Agentic AI Lab in Seoul. I build LLM agents for legal and public-sector customers, and publish on retrieval, multi-hop reasoning and evaluation. M.S. in AI from POSTECH.
-    ko: KT Agentic AI Lab 선임연구원입니다. 법률·공공 분야 고객을 위한 LLM 에이전트를 만들고, 검색·멀티홉 추론·평가를 연구합니다. POSTECH 인공지능대학원 석사.
+    en: Principal Research Engineer at KT’s Agentic AI Lab in Seoul. I build agentic AI systems end to end, from the agent and its tools to the platform it runs on, and research retrieval, reasoning and evaluation for LLMs. M.S. in AI from POSTECH.
+    ko: KT Agentic AI Lab 선임연구원입니다. 에이전트와 도구부터 그것이 돌아가는 플랫폼까지 에이전틱 AI 시스템을 처음부터 끝까지 만들고, LLM의 검색·추론·평가를 연구합니다. POSTECH 인공지능대학원 석사.
   # About is replaced by the block between <!-- about:start --> and <!-- about:end -->
   # in github.com/daehuikim/daehuikim/README.md when those markers exist.
   about:
     en:
-      - I work on AI projects for enterprise and public-sector customers at KT, from proposal to delivery. On the Supreme Court trial-support project I gathered legal experts’ needs and designed a harness that checks every answer against statutes and precedents.
-      - "My research asks the same question in a measurable form: how do we retrieve the right provisions, reason over several of them, and judge whether an answer stays faithful to the law?"
+      - I’m interested in agentic AI as a whole. How an LLM agent plans, calls tools and acts inside a real system, how it stays reliable when the stakes are high, and how we can tell that it did the right thing. At KT I take enterprise and public-sector AI projects from proposal to delivery, so these questions come up every week.
+      - I like owning everything around the model, not just the model. I designed and built an AI agent for the Board of Audit and Inspection as its sole developer, built Skill and MCP servers for the nationwide “AI for All” service, and led the integration of KT’s ontology platform, merging several teams’ code into one repository with a shared gateway, auth and deploy pipeline. Backend, data, frontend and deployment are all part of shipping an agent, and I enjoy doing all of them.
+      - "On the Supreme Court trial-support project I gathered legal experts’ needs and designed a harness that checks every answer against statutes and precedents. My research asks the same questions in a measurable form: retrieving the right provisions, reasoning across several of them, and judging whether an answer stays faithful."
     ko:
-      - KT에서 기업·공공 고객의 AI 프로젝트를 제안부터 구축까지 맡고 있습니다. 대법원 재판지원 AI 사업에서는 법률 전문가의 VoC를 듣고, 모든 답변을 법령과 판례에 대조해 검증하는 하네스를 설계했습니다.
-      - 연구에서도 같은 질문을 측정 가능한 형태로 다룹니다. 올바른 조문을 찾고, 여러 조문을 거쳐 추론하고, 답변이 법에 충실한지 어떻게 판단할 것인가.
+      - 에이전틱 AI 전반에 관심이 많습니다. LLM 에이전트가 실제 시스템 안에서 어떻게 계획하고 도구를 호출하고 행동하는지, 중요한 업무에서도 어떻게 신뢰할 수 있게 만들지, 그리고 제대로 했는지를 어떻게 판단할지. KT에서 기업·공공 AI 프로젝트를 제안부터 구축까지 맡다 보니 매주 마주하는 질문들입니다.
+      - 모델만이 아니라 그 주변 전체를 직접 만드는 걸 좋아합니다. 감사원 AI 에이전트를 혼자 설계·개발했고, 전 국민 대상 ‘모두의 AI’ 서비스의 Skill·MCP 서버를 만들었고, KT 온톨로지 플랫폼 통합을 이끌며 여러 팀의 코드를 하나의 저장소와 공통 게이트웨이·인증·배포 파이프라인으로 합쳤습니다. 에이전트를 실제로 내놓으려면 백엔드, 데이터, 프론트엔드, 배포가 다 필요하고, 그 전부를 하는 게 즐겁습니다.
+      - 대법원 재판지원 AI 사업에서는 법률 전문가의 VoC를 듣고 모든 답변을 법령·판례에 대조해 검증하는 하네스를 설계했습니다. 연구에서도 같은 질문을 측정 가능한 형태로 다룹니다. 올바른 조문을 찾고, 여러 조문을 거쳐 추론하고, 답변이 충실한지 판단하는 일입니다.
   interests:
-    en: ["LLM agents: tool calling, MCP, Skills", RAG and retrieval, Agentic evaluation, Legal AI]
-    ko: ["LLM 에이전트: Tool calling, MCP, Skills", RAG와 검색, 에이전트 평가, 법률 AI]
+    en: [Agentic AI, "Tool calling, MCP, Skills", Agent harnesses, RAG and retrieval, Agent evaluation, Legal AI]
+    ko: [에이전틱 AI, "Tool calling, MCP, Skills", 에이전트 하네스, RAG와 검색, 에이전트 평가, 법률 AI]
+  # Shown under About as "what I build with". Add or rename rows freely.
+  stack:
+    - label: { en: Agents & LLMs, ko: 에이전트·LLM }
+      items: Tool calling, MCP servers, Skills, agent harnesses, RAG, PyTorch, Transformers, vLLM
+    - label: { en: Backend & platform, ko: 백엔드·플랫폼 }
+      items: { en: "Python, API gateway and auth, databases, monorepo integration, C++, C", ko: "Python, API 게이트웨이·인증, 데이터베이스, 모노레포 통합, C++, C" }
+    - label: { en: Frontend, ko: 프론트엔드 }
+      items: TypeScript, React
+    - label: { en: Delivery, ko: 배포·운영 }
+      items: { en: "Docker, CI/CD, on-prem deployment, evaluation and regression tests", ko: "Docker, CI/CD, 온프레미스 배포, 평가·회귀 테스트" }
   skills:
     en: Python, TypeScript, React, C++, C, PyTorch, Transformers, vLLM, Docker, CI/CD
     ko: Python, TypeScript, React, C++, C, PyTorch, Transformers, vLLM, Docker, CI/CD
@@ -47,7 +59,7 @@ links:
   acl: https://aclanthology.org/people/daehui-kim
   portfolio_pdf: files/portfolio.pdf   # drop a new PDF at this path to update it
 
-# Papers. Citation counts come from Google Scholar automatically.
+# Papers. Scholar keeps this list in sync (citations are fetched but not shown).
 # Papers that appear on Scholar but not here are added to the site automatically.
 # kind: conference | workshop | other     first: true if you are (co-)first author
 publications:
