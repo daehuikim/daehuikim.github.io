@@ -1,12 +1,9 @@
 <!doctype html>
-<html lang="en" data-theme="light">
+<html lang="__LANG__" data-theme="light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Daehui Kim</title>
-<meta name="description" content="Daehui Kim (김대희): research engineer building LLM agents for legal and public-sector AI at KT.">
-<meta property="og:title" content="Daehui Kim">
-<meta property="og:image" content="assets/img/me.jpg">
+__HEAD__
 <link rel="icon" href="assets/img/gure_dog45.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700;800&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=Noto+Sans+KR:wght@400;500;700;800&display=swap" rel="stylesheet">
@@ -227,8 +224,9 @@ h_about:'소개',s_readme:'GitHub 프로필 README에서 동기화',h_news:'소�
 h_work:'KT 프로젝트',h_oss:'오픈소스 연구 코드',s_gh:'스타 수는 GitHub에서 동기화',syncing:'동기화 대기',h_pat:'특허·소프트웨어',h_hon:'수상',h_edu:'학력',h_svc:'봉사·교육',
 h_cv:'CV·포트폴리오',s_cv:'이 페이지와 같은 데이터로 자동 생성',cv_en:'영문 CV',cv_ko:'국문 CV',pf:'포트폴리오',pdf:'PDF',
 foot:'cv.yml과 Google Scholar로 만들어지고, GitHub Actions가 매일 다시 빌드합니다.',sync:'마지막 동기화',papers:'편',patents:'특허',noimg:'그림 없음',now:'현재'}};
-let lang='en',theme='light',cur=0;
-try{lang=localStorage.getItem('lang')||lang;theme=localStorage.getItem('theme')||theme}catch(e){}
+let lang='__LANG__',theme='light',cur=0;
+// ko.html always opens in Korean; the home page remembers the visitor's choice
+try{if(lang==='en')lang=localStorage.getItem('lang')||lang;theme=localStorage.getItem('theme')||theme}catch(e){}
 const L=o=>o&&typeof o==='object'&&!Array.isArray(o)?(o[lang]??o.en??''):(o??'');
 const $=id=>document.getElementById(id);
 const P=C.profile;

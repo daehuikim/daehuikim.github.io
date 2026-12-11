@@ -33,6 +33,16 @@ github.com에서 파일을 열고 연필 아이콘으로 고친 뒤 Commit 하�
 3. (권장) [SerpAPI](https://serpapi.com) 무료 키를 받아 **Settings → Secrets and variables → Actions**에 `SERPAPI_KEY`로 저장합니다. 없으면 `scholarly` 스크래핑으로 대신하는데, Google이 가끔 막습니다.
 4. **Actions → Build and deploy site → Run workflow**로 첫 빌드를 돌립니다.
 
+## 검색엔진 (SEO / GEO)
+
+빌드할 때 자동으로 만들어지는 것:
+
+- `index.html`(영어)과 `ko.html`(한국어)에 본문이 미리 렌더링되어 들어갑니다. JS를 실행하지 않는 크롤러(GPTBot, ClaudeBot, PerplexityBot 등)도 전체 내용을 읽습니다.
+- title, description, canonical, hreflang, Open Graph, JSON-LD(ProfilePage + Person + 논문 목록). 이름은 Daehui Kim / 김대희 / daehuikim 세 가지로 묶입니다.
+- `robots.txt`, `sitemap.xml`, `llms.txt`(AI 검색용 요약).
+
+Search Console / 네이버 소유 확인: `cv.yml`의 `site.google_site_verification`, `site.naver_site_verification`에 "HTML 태그" 방식의 content 값을 넣고 커밋하면 됩니다. "HTML 파일" 방식을 고르면 받은 파일을 `static/`에 넣으세요. 사이트 루트로 복사됩니다.
+
 ## 로컬에서 미리 보기
 
 ```bash
@@ -41,5 +51,6 @@ python scripts/sync.py        # 선택: 최신 데이터 받아오기
 python scripts/build.py       # _site/ 생성
 npm install --no-save playwright && npx playwright install chromium
 node scripts/pdf.mjs          # _site/cv-en.pdf, _site/cv-ko.pdf
+node scripts/prerender.mjs    # 렌더링된 본문을 index.html, ko.html에 저장 (검색엔진용)
 python -m http.server -d _site
 ```

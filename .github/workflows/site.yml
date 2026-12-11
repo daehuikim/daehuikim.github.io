@@ -53,6 +53,7 @@ jobs:
           npm install --no-save playwright@1.49.1
           npx playwright install --with-deps chromium
           node scripts/pdf.mjs
+          node scripts/prerender.mjs   # bake the text into index.html / ko.html for crawlers
 
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3

@@ -59,6 +59,13 @@ links:
   acl: https://aclanthology.org/people/daehui-kim
   portfolio_pdf: files/portfolio.pdf   # drop a new PDF at this path to update it
 
+# Search engines (SEO) and AI search (GEO). See README "Search engines".
+site:
+  url: https://daehuikim.github.io/
+  handle: daehuikim                       # also found under this name
+  google_site_verification: ""            # Search Console > HTML tag > the content="..." value
+  naver_site_verification: ""             # Naver Search Advisor > HTML tag > the content="..." value
+
 # Papers. Scholar keeps this list in sync (citations are fetched but not shown).
 # Papers that appear on Scholar but not here are added to the site automatically.
 # kind: conference | workshop | other     first: true if you are (co-)first author
