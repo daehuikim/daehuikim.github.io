@@ -100,7 +100,7 @@ def seo(site, lang):
              for p in cv["publications"] if p.get("kind") in ("conference", "workshop", "journal") and p.get("site") is not False]
     ld = {"@context": "https://schema.org", "@graph": [
         {"@type": "ProfilePage", "@id": page, "url": page, "name": title, "inLanguage": lang,
-         "dateModified": dt.date.today().isoformat(), "mainEntity": {"@id": base + "#person"}},
+         "dateModified": dt.datetime.now(dt.timezone(dt.timedelta(hours=9))).replace(microsecond=0).isoformat(), "mainEntity": {"@id": base + "#person"}},
         person, *works]}
     e = lambda x: htmlmod.escape(str(x), quote=True)
     tags = [
