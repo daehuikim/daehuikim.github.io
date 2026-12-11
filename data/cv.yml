@@ -63,7 +63,7 @@ links:
 site:
   url: https://daehuikim.github.io/
   handle: daehuikim                       # also found under this name
-  google_site_verification: ""            # Search Console > HTML tag > the content="..." value
+  google_site_verification: "m0EBmUroGWhaQ5eFmOTdFPIbf_vliB-MkL7T1AWpjlM"            # Search Console > HTML tag > the content="..." value
   naver_site_verification: ""             # Naver Search Advisor > HTML tag > the content="..." value
 
 # Papers. Scholar keeps this list in sync (citations are fetched but not shown).
